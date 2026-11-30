@@ -1,6 +1,6 @@
 # Healtheon website
 
-The whole website is in `index.html`. Fonts, the hero video and stock photos load from Google Fonts and Pexels; the logo and teammate portraits are built into the file.
+The whole website is in `index.html`, with the hero video and photos in the `assets` folder. Fonts load from Google Fonts; the logo and teammate portraits are built into the file.
 
 ## Put it live on GitHub Pages
 
