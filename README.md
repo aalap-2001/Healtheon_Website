@@ -1,25 +1,28 @@
 # Healtheon website
 
-The whole website is in `index.html`, with the hero video and photos in the `assets` folder. Fonts load from Google Fonts; the logo and teammate portraits are built into the file.
+Each page is its own HTML file with its own URL (for example `ai-teammates.html`, served at `/ai-teammates`). The hero video, photos, logo and share image are in the `assets` folder. Fonts load from Google Fonts.
 
-## Put it live on GitHub Pages
+## Where to edit
 
-1. On github.com, create a new repository (for example `healtheon-website`). Make it **Public**.
-2. On the new repository's page, click **uploading an existing file**.
-3. Drag in `index.html`, `404.html` and this `README.md`, then click **Commit changes**.
-4. Open **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, **Branch** to `main` and the folder to `/ (root)`. Click **Save**.
-5. Wait one or two minutes, then refresh the Pages settings. The live address appears at the top, in the form `https://<your-username>.github.io/healtheon-website/`.
+Don't edit the page files directly: they are generated. Edit the single source file `_build/site.html`, then rebuild:
 
-## Updating the site later
+```
+python3 _build/build.py            # for https://aalap-2001.github.io/Healtheon_Website/
+python3 _build/build.py --domain   # once healtheon.ai points at the site (also writes CNAME)
+```
 
-Upload a new `index.html` to the same repository and commit. GitHub Pages republishes it within a minute or two.
+The build needs Python 3 and Node with Playwright. It writes every page with its own title, description, canonical link, Open Graph and Twitter tags and structured data, pre-renders the sections the page script draws, and regenerates `sitemap.xml`, `robots.txt` and `assets/og-image.png`. Folders starting with `_` are not published by GitHub Pages.
 
-## Custom domain (optional)
+The six task pages (eligibility verification, prior authorization, medical coding, claim scrubbing, payment posting, denial management) are generated from the teammate data in the source.
 
-In **Settings → Pages → Custom domain**, enter the domain (for example `www.healtheon.ai`) and follow GitHub's DNS instructions.
+## Old links
 
-## Before you share it publicly
+Links from the old single-page site (`#/ai-teammates`, `#/contact/demo`) redirect to the new URLs.
 
-- **Forms are not connected yet.** The demo request form and the case study form validate input but don't send anything; they show a "Review build" note. To connect them, open `index.html`, search for `FORM_ENDPOINT` and `CASE_STUDY_ENDPOINT`, and paste your form service URLs between the quotes (for example from HubSpot, Formspree or Basin).
-- **Legal pages are placeholders.** The privacy policy, terms and cookie policy pages say the full text will be published later.
-- **Case studies are illustrative scenarios**, labelled as such on the page.
+## Custom domain
+
+In **Settings → Pages → Custom domain**, enter `healtheon.ai` and follow GitHub's DNS instructions, then rebuild with `--domain` and upload the new files (including `CNAME`). After that, verify the site in Google Search Console and submit `sitemap.xml`.
+
+## Forms
+
+Until a form service is connected, the demo and case-study forms open the visitor's email app with their details addressed to contact@healtheon.ai. To send directly, put your form service URLs (for example HubSpot or Formspree) in `FORM_ENDPOINT` and `CASE_STUDY_ENDPOINT` in `_build/site.html` and rebuild.

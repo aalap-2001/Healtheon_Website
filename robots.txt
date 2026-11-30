@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aalap-2001.github.io/Healtheon_Website/sitemap.xml
