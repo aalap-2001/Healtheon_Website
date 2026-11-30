@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--f-mono);font-size:13px;letter-spacing:0;}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font-family:var(--f-mono);font-size:13px;letter-spacing:0;color:var(--fg-2);line-height:1}
 .eyebrow::before{display:none}
-h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
+h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .h-xl{font-size:clamp(44px,7.4vw,112px);letter-spacing:-.045em;line-height:.96}
 .h-l{font-size:clamp(36px,5vw,72px);letter-spacing:-.04em;line-height:1}
 .h-m{font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;line-height:1.08}
@@ -492,7 +492,8 @@ footer{background:#06101A;color:#C9D4E0;padding:clamp(72px,9vw,120px) 0 32px;mar
 .foot-top{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:32px}
 .foot-top .logo{color:#fff}
 .foot-top p{color:#8395A8;font-size:15px;margin-top:18px;max-width:34ch}
-.foot-col h5{font-family:var(--f-mono);font-size:13px;letter-spacing:0;color:#6F8296;font-weight:500;margin-bottom:18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.foot-col .foot-h{font-family:var(--f-mono);font-size:13px;letter-spacing:0;color:#6F8296;font-weight:500;margin-bottom:18px}
 .foot-col a,.foot-col span{display:block;font-size:15px;padding:5px 0;color:#C9D4E0;transition:color .2s}
 .foot-col a:hover{color:#fff}
 .foot-col .ph{color:#6F8296}
@@ -831,12 +832,12 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .acct .sum{padding:14px 20px;font-size:14px;background:var(--bg);font-weight:600}
 .appeal{display:grid;grid-template-columns:.8fr 1.4fr;min-height:420px}
 .appeal .q{border-right:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--card-2)}
-.appeal .q h4{font-size:13px;font-family:var(--f-mono);letter-spacing:0;color:var(--fg-2);font-weight:500;display:flex;justify-content:space-between}
+.appeal .q .h4{font-size:13px;font-family:var(--f-mono);letter-spacing:0;color:var(--fg-2);font-weight:500;display:flex;justify-content:space-between}
 .appeal .qi{padding:12px;border-radius:12px;border:1px solid var(--rule);font-size:13.5px;background:var(--card)}
 .appeal .qi small{display:block;color:var(--fg-2);font-size:12px;margin-top:2px}
 .appeal .qi.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
 .appeal .doc{padding:22px;display:flex;flex-direction:column;gap:12px;font-size:14.5px}
-.appeal .doc h4{font-size:18px}
+.appeal .doc .h4{font-size:18px}
 .appeal .doc mark{background:rgba(46,102,246,.14);color:inherit;padding:0 3px;border-radius:4px}
 .appeal .att{display:flex;gap:8px;flex-wrap:wrap}
 .appeal .why{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px}
@@ -857,8 +858,9 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .aud-helps .avs .av{width:34px;height:34px}
 .aud-helps .gi{width:34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
 .aud-helps .gi svg{width:16px;height:16px}
-.pains{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.pains span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--rule);color:var(--fg-2)}
+.pains{list-style:none;padding:0;display:grid;gap:12px;margin-top:20px}
+.pains li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.45;color:var(--fg)}
+.pains .ptr{flex:none;width:16px;height:16px;margin-top:3px;color:var(--blue)}
 .sec-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 .note{font-size:13px;color:var(--fg-2);margin-top:14px}
 .rsc-intro{color:var(--fg-2);font-size:18px;max-width:60ch;margin:-12px 0 32px}
@@ -888,9 +890,9 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .article blockquote{margin:36px 0;padding:6px 0 6px 22px;border-left:3px solid var(--blue);font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--fg)}
 .article ul{margin:8px 0 0;padding-left:20px;display:grid;gap:12px}
 .article li b{color:var(--fg)}
-.article-meta{font-size:14px !important;color:var(--blue) !important;margin-bottom:22px}
+.article-meta{font-size:14px !important;color:#1F4BCB !important;margin-bottom:22px}
 .article-back{margin-top:56px !important}
-.article-back a{font-weight:600;color:var(--blue)}
+.article-back a{font-weight:600;color:#1F4BCB}
 .legal{max-width:760px}
 .legal h2{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;margin-top:40px}
 .legal p b{color:var(--fg)}
@@ -921,7 +923,7 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 
 .page[data-page="contact"] #demo{padding-bottom:28px}
 body:has(.page[data-page="contact"].is-active) footer{margin-top:0}
-.media-credit{margin-top:clamp(56px,7vw,96px);font-size:12px;line-height:1.6;color:var(--fg-2);opacity:.75}
+.media-credit{margin-top:clamp(56px,7vw,96px);font-size:12px;line-height:1.6;color:var(--fg-2)}
 .agent-frame{display:block;width:calc(100% + 76px);margin:0 -38px -78px;height:780px;border:0;background:transparent;color-scheme:normal}
 
 /* Stats: every source link sits on the same baseline at the bottom of its column */
@@ -1075,7 +1077,7 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
 <div class="page" data-page="home">
 <section class="hero" data-nav="dark">
   <div class="hero-media" aria-hidden="true">
-    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-5030431-poster.jpg">
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-5030431-poster.webp">
       <source src="assets/hero-5030431.mp4" type="video/mp4">
     </video>
   </div>
@@ -2010,6 +2012,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 </section>
 <section class="sec">
   <div class="wrap">
+    <h2 class="sr-only">What Healtheon includes</h2>
     <div class="cards2">
       <a href="#/ai-teammates" class="card reveal"><div class="avs" style="margin-bottom:20px" data-avs="eva,ari,cody,clara,remy,victor"></div><h3>AI Teammates</h3><p>Six specialists, one for each revenue cycle workflow, sharing one record per account.</p><span class="link">Meet the teammates <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
       <a href="#/browser-agents" class="card reveal r2"><span class="ic" data-i="cursor"></span><h3>Browser Agents</h3><p>Agents that sign in and work inside payer portals and web apps, with no interface to build.</p><span class="link">How they work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
@@ -2052,11 +2055,11 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
     <div class="panel acct reveal r2">
       <div class="panel-top">Account 48213, orthopedics <span class="ill">Illustrative</span></div>
       <dl>
-        <div class="st"><dt>Registration</dt><dd>Demographics and consents complete</dd><span class="to"><span class="pill g">OK</span></span></div>
-        <div class="st bad"><dt>Coverage</dt><dd>Plan ends before the scheduled visit date</dd><span class="to">Sent to <span class="av" data-av="eva"></span>Eva</span></div>
-        <div class="st bad"><dt>Authorization</dt><dd>Procedure requires prior authorization, none on file</dd><span class="to">Sent to <span class="av" data-av="ari"></span>Ari</span></div>
-        <div class="st bad"><dt>Claim</dt><dd>Bilateral procedure billed without its modifier</dd><span class="to">Sent to <span class="av" data-av="clara"></span>Clara</span></div>
-        <div class="st bad"><dt>Remittance</dt><dd>Paid below the expected contract amount</dd><span class="to">Sent to <span class="av" data-av="remy"></span>Remy</span></div>
+        <div class="st"><dt>Registration</dt><dd>Demographics and consents complete</dd><dd class="to"><span class="pill g">OK</span></dd></div>
+        <div class="st bad"><dt>Coverage</dt><dd>Plan ends before the scheduled visit date</dd><dd class="to">Sent to <span class="av" data-av="eva"></span>Eva</dd></div>
+        <div class="st bad"><dt>Authorization</dt><dd>Procedure requires prior authorization, none on file</dd><dd class="to">Sent to <span class="av" data-av="ari"></span>Ari</dd></div>
+        <div class="st bad"><dt>Claim</dt><dd>Bilateral procedure billed without its modifier</dd><dd class="to">Sent to <span class="av" data-av="clara"></span>Clara</dd></div>
+        <div class="st bad"><dt>Remittance</dt><dd>Paid below the expected contract amount</dd><dd class="to">Sent to <span class="av" data-av="remy"></span>Remy</dd></div>
       </dl>
       <div class="sum">Four issues found across stages, each routed before it cost revenue.</div>
     </div>
@@ -2072,14 +2075,14 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
       <div class="browser-bar"><span class="url" style="margin-left:0">app.healtheon.ai/denials</span><span class="ill" style="margin-left:10px">Illustrative</span></div>
       <div class="appeal">
         <div class="q">
-          <h4>Waiting for review <span>4</span></h4>
+          <p class="h4">Waiting for review <span>4</span></p>
           <div class="qi on">Appeal draft, medical necessity<small>Encounter A-20388</small></div>
           <div class="qi">Documentation question<small>Encounter A-20433</small></div>
           <div class="qi">Payer asked for more information<small>Authorization 7718</small></div>
           <div class="qi">Paid below expected<small>Remittance 88142</small></div>
         </div>
         <div class="doc">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h4>Appeal letter draft</h4><span class="pill a">Needs approval</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p class="h4">Appeal letter draft</p><span class="pill a">Needs approval</span></div>
           <span class="who"><span class="av" data-av="victor"></span>Prepared by Victor, awaiting your approval</span>
           <p>We are writing to request reconsideration of the denial for the outpatient procedure on the date of service listed. The claim was denied as <mark>not medically necessary</mark>.</p>
           <p>The attached clinical note documents <mark>six weeks of conservative treatment without improvement</mark>, and imaging that supports the procedure, consistent with the payer's published coverage criteria.</p>
@@ -2662,11 +2665,11 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
           <a href="mailto:contact@healtheon.ai" aria-label="Email Healtheon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
         </div>
       </div>
-      <div class="foot-col"><h5>Platform</h5><a href="#/revenue-intelligence">Revenue Intelligence</a><a href="#/ai-teammates">AI Teammates</a><a href="#/browser-agents">Browser Agents</a><a href="#/trust">Trust and control</a><a href="#/aria">Platform (ARIA)</a></div>
-      <div class="foot-col"><h5>Solutions</h5><a href="#/solutions">Our solution</a><a href="#/solutions/audiences">Who we serve</a><a href="#/case-studies">Case studies</a><a href="#/founding-partners">Founding partners</a></div>
-      <div class="foot-col"><h5>Resources</h5><a href="#/blog">Blog</a><a href="#/articles">Articles</a><a href="#/security">Security</a></div>
-      <div class="foot-col"><h5>Company</h5><a href="#/contact">About</a><a href="#/contact/demo">Contact</a><a href="#/contact/demo">Book a demo</a></div>
-      <div class="foot-col"><h5>Get in touch</h5><a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a><a href="https://www.linkedin.com/company/healtheonai/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/healtheonai" target="_blank" rel="noopener">X (Formerly Twitter)</a></div>
+      <div class="foot-col"><p class="foot-h">Platform</p><a href="#/revenue-intelligence">Revenue Intelligence</a><a href="#/ai-teammates">AI Teammates</a><a href="#/browser-agents">Browser Agents</a><a href="#/trust">Trust and control</a><a href="#/aria">Platform (ARIA)</a></div>
+      <div class="foot-col"><p class="foot-h">Solutions</p><a href="#/solutions">Our solution</a><a href="#/solutions/audiences">Who we serve</a><a href="#/case-studies">Case studies</a><a href="#/founding-partners">Founding partners</a></div>
+      <div class="foot-col"><p class="foot-h">Resources</p><a href="#/blog">Blog</a><a href="#/articles">Articles</a><a href="#/security">Security</a></div>
+      <div class="foot-col"><p class="foot-h">Company</p><a href="#/contact">About</a><a href="#/contact/demo">Contact</a><a href="#/contact/demo">Book a demo</a></div>
+      <div class="foot-col"><p class="foot-h">Get in touch</p><a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a><a href="https://www.linkedin.com/company/healtheonai/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/healtheonai" target="_blank" rel="noopener">X (Formerly Twitter)</a></div>
     </div>
     <div class="foot-word" aria-hidden="true"><span>Healtheon</span></div>
     <p class="foot-tag"><span>Agentic AI. Built on trust.</span></p>
@@ -2994,7 +2997,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   audPanels.innerHTML = AUD.map((a, i) => `<div class="sol-panel${i ? '' : ' on'}" role="tabpanel" id="ap${i}" aria-labelledby="at${i}"${i ? ' hidden' : ''}>
       <div class="sol-img"><img loading="lazy" src="${a.img}" alt="${a.alt}"><div class="cap">${a.pains.slice(0, 2).map(p => `<span>${p}</span>`).join('')}</div></div>
       <div class="sol-body"><h3>${a.title}</h3><p>${a.lead}</p>
-        <div class="pains">${a.pains.map(p => `<span>${p}</span>`).join('')}</div>
+        <ul class="pains">${a.pains.map(p => `<li><svg class="ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5 L21 12 L9.5 12 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 12 L21 12 L4 20.5 Z" fill="currentColor"/></svg><span>${p}</span></li>`).join('')}</ul>
         <ul class="aud-helps">${a.helps.map(h => `<li>${Array.isArray(h[0]) ? `<span class="avs">${h[0].map(id => avSpan(id)).join('')}</span>` : `<span class="gi">${icon(h[0], 16)}</span>`}<span>${h[1]}</span></li>`).join('')}</ul>
         <a href="#/contact/demo" class="btn btn-primary" style="margin-top:28px">Book a demo ${arrow}</a></div></div>`).join('');
   const audT = $$('.sol-tab', audTabs), audP = $$('.sol-panel', audPanels);

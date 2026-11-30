@@ -167,6 +167,30 @@ def ld_for(key, cfg, blk):
 
 def esc(x): return html.escape(html.unescape(x), quote=True)
 
+# ---------------- smaller pages: embedded images and the shared script become cacheable files ----------------
+import hashlib
+os.makedirs('assets/img', exist_ok=True)
+_media = {}
+def _uri_to_file(m):
+    uri = m.group(0)
+    if uri not in _media:
+        mime, data = re.match(r'data:image/([a-z+]+);base64,(.*)', uri, re.S).groups()
+        ext = {'jpeg': 'jpg', 'svg+xml': 'svg'}.get(mime, mime)
+        raw = base64.b64decode(data)
+        name = f"assets/img/{hashlib.sha1(raw).hexdigest()[:12]}.{ext}"
+        open(name, 'wb').write(raw)
+        _media[uri] = BASE + name
+    return _media[uri]
+def externalize(h):
+    h = re.sub(r'data:image/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+', _uri_to_file, h)
+    def js(m):
+        body = m.group(1)
+        if len(body) < 2000: return m.group(0)
+        name = f"assets/site-{hashlib.sha1(body.encode()).hexdigest()[:12]}.js"
+        if not os.path.exists(name): open(name, 'w').write(body)
+        return f'<script src="{BASE}{name}"></script>'
+    return re.sub(r'<script>(.*?)</script>', js, h, flags=re.S)
+
 written = []
 for key, cfg in ROUTES.items():
     if key not in BLOCKS: print('no page for route', key); continue
@@ -193,6 +217,7 @@ for key, cfg in ROUTES.items():
         tail = re.sub(r'(id="ctaBtn">).*?(</a>)', lambda m: m.group(1) + cfg['btn'] + m.group(2), tail, count=1)
     out = rewrite_links(head + blk + '\n\n' + tail)
     if key != 'home': out = out.replace(' class="hero-media"', ' class="hero-media"', 1)
+    out = externalize(out)
     fn = 'index.html' if key == 'home' else key + '.html'
     open(fn, 'w').write(out); written.append((key, fn, out))
 
