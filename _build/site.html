@@ -888,6 +888,7 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .article blockquote{margin:36px 0;padding:6px 0 6px 22px;border-left:3px solid var(--blue);font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--fg)}
 .article ul{margin:8px 0 0;padding-left:20px;display:grid;gap:12px}
 .article li b{color:var(--fg)}
+.article-meta{font-size:14px !important;color:var(--blue) !important;margin-bottom:22px}
 .article-back{margin-top:56px !important}
 .article-back a{font-weight:600;color:var(--blue)}
 .legal{max-width:760px}
@@ -1044,8 +1045,8 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       <div class="nav-item">
         <button class="nav-link" aria-expanded="false" aria-haspopup="true" data-group="resources">Resources <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg></button>
         <div class="dd" role="menu">
-          <a href="#/blog" role="menuitem"><span class="ic" data-i="scroll"></span><div><b>Blog</b><span>Notes from the team on building ARIA</span></div></a>
-          <a href="#/articles" role="menuitem"><span class="ic" data-i="file"></span><div><b>Articles</b><span>Longer reads on neuro-symbolic AI</span></div></a>
+          <a href="#/blog" role="menuitem"><span class="ic" data-i="scroll"></span><div><b>Blog</b><span>Notes on how our AI teammates work</span></div></a>
+          <a href="#/articles" role="menuitem"><span class="ic" data-i="file"></span><div><b>Articles</b><span>Longer reads for revenue cycle leaders</span></div></a>
           <a href="#/security" role="menuitem"><span class="ic" data-i="lock"></span><div><b>Security</b><span>How we protect data and decisions</span></div></a>
         </div>
       </div>
@@ -2310,7 +2311,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
   <div class="wrap">
     <div>
       <h1>Notes from the team.</h1>
-      <p class="lede">Short pieces on the choices behind the product: why models suggest and plain code decides, why autonomy is earned and why we left things out.</p>
+      <p class="lede">Short pieces on how Healtheon's AI teammates are built and why: rules you can check, responsibility earned in steps, and setup that fits how your revenue cycle really runs.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2318,20 +2319,20 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-list">
   <div class="wrap">
     <div class="cards3">
-      <a class="card hov reveal" href="#/blog-leibniz"><span class="n">6 minute read</span><h3>From the Leibniz dream to rules an agent can check</h3><p>Why we think logic belongs inside the model, not in the prompt.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card hov reveal r2" href="#/blog-steps"><span class="n">5 minute read</span><h3>Why we start every customer in copilot mode</h3><p>Trust is earned in steps, and the steps are worth designing.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card hov reveal r3" href="#/blog-no-dropdowns"><span class="n">4 minute read</span><h3>Why ARIA has no industry dropdowns</h3><p>A product decision that sounds small and changed how we build.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal" href="#/blog-payer-rules-in-code"><span class="n">2 minute read</span><h3>Payer rules belong in code, not in a prompt</h3><p>Why every action a Healtheon teammate proposes is checked against a cited rule before your team sees it.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal r2" href="#/blog-assist-mode-first"><span class="n">2 minute read</span><h3>Why every customer starts in Assist Mode</h3><p>Trust is earned in steps, and the steps are worth designing.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal r3" href="#/blog-no-specialty-dropdowns"><span class="n">2 minute read</span><h3>We don't ask you to pick your specialty from a list</h3><p>A small product decision that changed how we set up every customer.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
     </div>
   </div>
 </section>
 </div>
 
-<div class="page" data-page="blog-leibniz">
+<div class="page" data-page="blog-payer-rules-in-code">
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>From the Leibniz dream to rules an agent can check</h1>
-      <p class="lede">Why we think logic belongs inside the model, not in the prompt.</p>
+      <h1>Payer rules belong in code, not in a prompt</h1>
+      <p class="lede">Why every action a Healtheon teammate proposes is checked against a cited rule before your team sees it.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2339,25 +2340,26 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-post">
   <div class="wrap">
     <article class="article">
-      <p>In 1666 Gottfried Wilhelm Leibniz imagined a language precise enough that a dispute could be settled by calculation. For three and a half centuries that stayed a dream. Language models changed one half of the problem: machines can now read the messy world of documents, notes and records. They did not solve the other half, which is being right in a way you can prove.</p>
-      <p>Revenue cycle work needs both halves. A payer's medical policy is not a matter of tone. An NCCI edit is not a style choice. When an agent drafts a prior authorization request or an appeal, someone has to be able to say which rule allowed it.</p>
-      <h2>Rules as constraints, not suggestions</h2>
-      <p>Most agent systems put rules in the prompt and hope the model follows them. In ARIA, models suggest and plain code decides. Each rule is reviewed, versioned data with a citation, and a deterministic engine checks every proposed action against it. If the action fails, it stops, and the reason is recorded under a decision_id.</p>
-      <blockquote>Models suggest. Plain code decides.</blockquote>
-      <h2>What changes for the people involved</h2>
-      <p>Reviewers stop reading outputs line by line to look for violations. They read the rule trace instead. Auditors inspect the logic itself. When the policy changes, the rule changes, and the model does not need retraining.</p>
-      <p>That is the half of the Leibniz dream we work on every day.</p>
+      <p class="article-meta">Blog · 2 minute read</p>
+      <p>Language models are good at reading the messy parts of the revenue cycle: a scanned referral, a clinical note, a remittance with a vague remark code. They are not good at remembering, every single time, which payer requires which document, which code pairs an NCCI edit blocks, or how many days are left to file an appeal.</p>
+      <p>That second half is not a matter of judgment. A payer's medical policy is not a matter of tone, and an NCCI edit is not a style choice. When a teammate drafts a prior authorization request or an appeal, someone has to be able to say which rule allowed it.</p>
+      <h2>Rules as checks, not suggestions</h2>
+      <p>Many AI tools put payer rules in the prompt and hope the model follows them. Healtheon does the opposite. The model reads the record and proposes the next step. Then plain code checks that proposal against the rules that apply: payer policy, coding edits, filing limits and your own internal policies. Each rule is stored with its source and version. If the proposal fails a check, it stops, and the reason is recorded.</p>
+      <blockquote>AI suggests. Rules decide. People approve.</blockquote>
+      <h2>What changes for your team</h2>
+      <ul><li><b>Reviewers</b> stop reading every draft line by line looking for mistakes. They see which rules were checked and which one, if any, stopped the work.</li><li><b>Compliance and audit teams</b> can inspect the rule itself and the evidence it used, instead of asking how the AI decided.</li><li><b>When a payer changes its policy,</b> the rule is updated and reviewed. Nothing has to be retrained.</li></ul>
+      <p>Claim, prior authorization and appeal submissions still go to a person for approval. The checks make sure that what reaches them is complete and defensible.</p>
       <p class="article-back"><a href="#/blog">← All blog posts</a></p>
     </article>
   </div>
 </section>
 </div>
 
-<div class="page" data-page="blog-steps">
+<div class="page" data-page="blog-assist-mode-first">
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Why we start every customer in copilot mode</h1>
+      <h1>Why every customer starts in Assist Mode</h1>
       <p class="lede">Trust is earned in steps, and the steps are worth designing.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2366,24 +2368,25 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-post">
   <div class="wrap">
     <article class="article">
-      <p>A new coder does not submit claims unsupervised on day one. They watch, then they draft, then they work simple encounters while someone checks. ARIA onboards the same way.</p>
-      <h2>Four steps</h2>
-      <ul><li><b>Shadow.</b> The agent observes and drafts. No decision_id is minted, so nothing leaves.</li><li><b>Copilot.</b> It runs low-risk actions, such as an eligibility check, and proposes the rest. A person approves each high-risk action, such as a claim, prior authorization or appeal submission.</li><li><b>Autopilot.</b> It acts without per-action approval only when the Gate checks pass, the hard rules return VALID, its certification card permits it and the Sentinel mints a decision_id.</li><li><b>Outcome ownership.</b> It owns an outcome and escalates the edge cases.</li></ul>
-      <h2>What moves an agent up a step</h2>
-      <p>Not a calendar. An agent earns autonomy on a task when its record shows it: the share of proposals approved without change, the share of logic checks passed, and the cases it escalated correctly. Each of those is visible in the Command Centre.</p>
-      <p>The boundary never moves by itself, and it is enforced by the Governance Sentinel, not by the agent. A person widens it, one action type at a time, through a reviewed change to the agent's certification card.</p>
+      <p class="article-meta">Blog · 2 minute read</p>
+      <p>A new coder does not submit claims unsupervised on day one. They watch, then they draft, then they work simple encounters while someone checks. Healtheon's AI teammates start the same way.</p>
+      <h2>Three steps</h2>
+      <ul><li><b>Shadow.</b> The teammate works alongside your staff and drafts what it would do. Nothing is sent. You compare its drafts with what your team actually did.</li><li><b>Assist Mode.</b> The teammate prepares the work, such as an eligibility check, a prior authorization packet or an appeal letter, and a person on your team reviews and approves each action before anything leaves.</li><li><b>Managed Automation.</b> The teammate runs routines your team has already approved, within limits you set. Claim, prior authorization and appeal submissions still need explicit approval, and anything outside the limits stops and waits for a person.</li></ul>
+      <h2>What moves a teammate forward</h2>
+      <p>Not a calendar. A teammate earns more responsibility on a task when its record shows it: how often its drafts were approved without changes, how often it passed every rule check, and whether it escalated the right cases. All of that is in the decision record your team can review.</p>
+      <p>The limits never widen on their own. A person on your team widens them, one type of action at a time, and that change is recorded too.</p>
       <p class="article-back"><a href="#/blog">← All blog posts</a></p>
     </article>
   </div>
 </section>
 </div>
 
-<div class="page" data-page="blog-no-dropdowns">
+<div class="page" data-page="blog-no-specialty-dropdowns">
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Why ARIA has no industry dropdowns</h1>
-      <p class="lede">A product decision that sounds small and changed how we build.</p>
+      <h1>We don't ask you to pick your specialty from a list</h1>
+      <p class="lede">A small product decision that changed how we set up every customer.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2391,11 +2394,12 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-post">
   <div class="wrap">
     <article class="article">
-      <p>Most enterprise software asks you to pick your industry from a list on the first screen. We removed that list entirely.</p>
-      <p>Healthcare organizations rarely fit one box. A multispecialty group may also run an ambulatory surgery center and a lab, each with its own payer rules and edits. A list forces a choice, and the choice quietly decides which rules you get.</p>
+      <p class="article-meta">Blog · 2 minute read</p>
+      <p>Most revenue cycle software starts setup with a dropdown: hospital, physician group, specialty practice. We removed it.</p>
+      <p>Healthcare organizations rarely fit one box. A multispecialty group may also run an ambulatory surgery center and a lab, each with its own payers, fee schedules and edits. A hospital may bill professional and facility claims side by side. A dropdown forces a choice, and that choice quietly decides which rules you get.</p>
       <h2>What we do instead</h2>
-      <p>You describe your organization, upload payer contracts and policies, and connect your systems. ARIA reads them, works out how your revenue cycle actually runs, and proposes an agent team with rules and their sources. A person reviews every proposal before it is published.</p>
-      <p>It is more work for us. It is less guessing for you.</p>
+      <p>You tell us how your organization works, share your payer contracts and policies, and connect your EHR, practice management and billing systems. Healtheon reads them, works out how your revenue cycle actually runs, and proposes which teammates to start with and which rules they should follow, each with its source.</p>
+      <p>A person on your team reviews every proposal before anything goes live. It is more work for us at the start. It means far less guessing for you later.</p>
       <p class="article-back"><a href="#/blog">← All blog posts</a></p>
     </article>
   </div>
@@ -2407,7 +2411,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Neuro-symbolic AI for operators.</h1>
+      <h1>Longer reads for revenue cycle leaders.</h1>
       <p class="lede">Longer reads for the people who run revenue cycle operations and have to sign off on what an AI system does.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2416,20 +2420,20 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-list">
   <div class="wrap">
     <div class="cards3">
-      <a class="card hov reveal" href="#/article-neuro-symbolic"><span class="n">9 minute read</span><h3>Neuro-symbolic AI, explained for operators</h3><p>What the term means, and why it matters in revenue cycle work.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card hov reveal r2" href="#/article-process"><span class="n">8 minute read</span><h3>Learning why experts decide, not only what they do</h3><p>Process mining and inverse reinforcement learning, in plain terms.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card hov reveal r3" href="#/article-federated"><span class="n">7 minute read</span><h3>Federated by design: keeping data where it lives</h3><p>How ARIA reads systems of record without copying them.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal" href="#/article-neuro-symbolic-ai-rcm"><span class="n">2 minute read</span><h3>Neuro-symbolic AI, explained for revenue cycle leaders</h3><p>What the term means, and why it matters when a payer or auditor asks how a decision was made.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal r2" href="#/article-denial-specialists"><span class="n">2 minute read</span><h3>Learning why your best denial specialists decide the way they do</h3><p>Process mining and inverse reinforcement learning, in plain terms.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal r3" href="#/article-data-stays-in-your-ehr"><span class="n">2 minute read</span><h3>Your patient data stays where it already lives</h3><p>How Healtheon reads your EHR, practice management and billing systems without copying them.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
     </div>
   </div>
 </section>
 </div>
 
-<div class="page" data-page="article-neuro-symbolic">
+<div class="page" data-page="article-neuro-symbolic-ai-rcm">
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Neuro-symbolic AI, explained for operators</h1>
-      <p class="lede">What the term means, and why it matters in revenue cycle work.</p>
+      <h1>Neuro-symbolic AI, explained for revenue cycle leaders</h1>
+      <p class="lede">What the term means, and why it matters when a payer or auditor asks how a decision was made.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2437,24 +2441,27 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-post">
   <div class="wrap">
     <article class="article">
-      <p>Neural networks are good at perception: reading a scanned referral, summarising a clinical note, spotting a pattern in denials. Symbolic systems are good at rules: if this, then that, every time. Neuro-symbolic AI combines the two so a system can read a chart like a model and apply payer rules like a rulebook.</p>
-      <h2>The grey box</h2>
-      <p>A pure neural model is a black box: you see what it did, not why. ARIA's engine, Verax, runs five stages and only the first uses a model: it extracts facts from documents, each with a confidence. Soft rules score those facts, a versioned Gate turns each score into true, false or insufficient evidence, and deterministic hard rules with citations return the verdict. Model output never reaches the rules directly. We call the result a grey box: you can inspect every fact, score, threshold and rule behind each decision.</p>
-      <h2>Memory with proof</h2>
-      <p>Rules are not enough without context. The Knowledge Fabric keeps four tiers of memory, working, episodic, semantic and procedural, and every fact carries its source and four dates, so a past decision can be replayed exactly as the system knew it then.</p>
-      <h2>What operators should ask a vendor</h2>
-      <ul><li>Can you show me the rule that allowed this decision?</li><li>What happens when the rule changes?</li><li>Where does my data live while the agent reads it?</li><li>Who approved this action, and where is that recorded?</li></ul>
+      <p class="article-meta">Article · 2 minute read</p>
+      <p>Neural networks, the technology behind language models, are good at perception: reading a scanned referral, summarizing a clinical note, spotting a pattern in a month of denials. Symbolic systems are good at rules: if this, then that, every time. Neuro-symbolic AI combines the two, so a system can read a chart like a person and apply payer rules like a rulebook.</p>
+      <h2>A grey box, not a black box</h2>
+      <p>With a model alone, you see what it did but not why. Healtheon separates the steps. Take a prior authorization for an MRI:</p>
+      <ul><li>The model reads the chart and pulls out the facts that matter, such as diagnosis, prior treatment and how long symptoms have lasted, each with how confident it is.</li><li>Those facts are scored against the payer's criteria.</li><li>A threshold turns each score into met, not met, or not enough evidence. Not enough evidence goes to a person.</li><li>Fixed rules, each tied to the payer's published policy, return the result.</li></ul>
+      <p>The model's output never feeds the rules directly. Your team can see every fact, score, threshold and rule behind the request before approving it.</p>
+      <h2>A memory you can replay</h2>
+      <p>Rules are not enough without context. Healtheon keeps the facts behind each decision with their source and the date they were known, so when a denial comes back months later you can see exactly what the system knew when the claim went out.</p>
+      <h2>What to ask any AI vendor</h2>
+      <ul><li>Can you show me the rule that allowed this claim or request?</li><li>What happens when a payer changes its policy?</li><li>Where does our patient data live while the AI reads it?</li><li>Who approved this submission, and where is that recorded?</li></ul>
       <p class="article-back"><a href="#/articles">← All articles</a></p>
     </article>
   </div>
 </section>
 </div>
 
-<div class="page" data-page="article-process">
+<div class="page" data-page="article-denial-specialists">
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Learning why experts decide, not only what they do</h1>
+      <h1>Learning why your best denial specialists decide the way they do</h1>
       <p class="lede">Process mining and inverse reinforcement learning, in plain terms.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2463,23 +2470,24 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-post">
   <div class="wrap">
     <article class="article">
-      <p>Every practice management system and clearinghouse keeps an event log. Process mining reads those logs and rebuilds how claims actually flow, including the path that most often ends in payment.</p>
-      <p>That shows what experts do. It does not show why. Inverse reinforcement learning works backwards from expert choices to estimate the goal behind them: the trade-offs a senior denials specialist makes without writing them down, such as which appeals to work first as filing deadlines approach.</p>
-      <h2>From insight to agent steps</h2>
-      <p>The improved process becomes a workflow the Swarm Orchestrator can run, with human checkpoints where your rules ask for them. Each suggested change waits for a person to approve it. Approved changes are applied and logged.</p>
-      <p>The effect is an agent team that moves from following orders to pursuing objectives, inside limits you set.</p>
+      <p class="article-meta">Article · 2 minute read</p>
+      <p>Your practice management system and clearinghouse already record every step a claim takes: submitted, rejected, corrected, denied, appealed, paid. Process mining reads those logs and rebuilds how claims actually flow through your organization, including the path that most often ends in payment.</p>
+      <p>That shows what your best people do. It does not show why. Your most experienced denial specialist makes trade-offs nobody wrote down: which appeals to work first as filing deadlines approach, when a resubmission beats an appeal, which payer needs a phone call instead of a portal message. Inverse reinforcement learning works backwards from those choices to estimate the priorities behind them.</p>
+      <h2>From insight to the work itself</h2>
+      <p>What comes out is a proposed workflow for your teammates, with human checkpoints wherever your policies require them. Each suggested change waits for a person on your team to approve it. Approved changes are applied and recorded.</p>
+      <p>The result is a team of AI teammates that works toward the same goals as your best specialists, such as fewer write-offs and faster cash, inside the limits you set.</p>
       <p class="article-back"><a href="#/articles">← All articles</a></p>
     </article>
   </div>
 </section>
 </div>
 
-<div class="page" data-page="article-federated">
+<div class="page" data-page="article-data-stays-in-your-ehr">
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Federated by design: keeping data where it lives</h1>
-      <p class="lede">How ARIA reads systems of record without copying them.</p>
+      <h1>Your patient data stays where it already lives</h1>
+      <p class="lede">How Healtheon reads your EHR, practice management and billing systems without copying them.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2487,13 +2495,14 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="sec rsc-post">
   <div class="wrap">
     <article class="article">
-      <p>Patient and payer data is hard to move, and for good reason. ARIA is built to leave it in place, in your EHR, practice management and billing systems.</p>
-      <h2>Governed connectors</h2>
-      <p>Each connector is declared in the domain bundle with a pointer to a Vault secret. Credentials resolve at use time, connection pools open inside the calling service, and there is no central proxy that every tenant's traffic passes through. Agents see permitted connectors as MCP or LangChain tools, and every read is logged with its decision_id.</p>
-      <h2>In context, at inference time</h2>
-      <p>Agents read what they need at the moment they need it, inside your VPC, on-premise or air-gapped. Tenant data is isolated at the database row, and sensitive data is stripped before any model call. That keeps compliance a property of the architecture rather than a promise in a policy.</p>
-      <h2>Lower cost for every new deployment</h2>
-      <p>Because the core is shared and the data stays put, a new payer, specialty or workflow is a new bundle of rules, not new code. Each new customer starts from a working platform instead of a blank one.</p>
+      <p class="article-meta">Article · 2 minute read</p>
+      <p>Patient and payer data is hard to move, and for good reason. Every copy is one more thing to secure, reconcile and explain to your compliance team. Healtheon is built to leave your data where it is.</p>
+      <h2>Connections your team controls</h2>
+      <p>Each connection to your EHR, practice management system, clearinghouse or payer portal is set up with your IT team and uses credentials kept in a secure vault, never inside the AI. A teammate can only use the connections it has been given, and every time it reads a record, that access is logged.</p>
+      <h2>Read when needed, inside your environment</h2>
+      <p>Teammates read what a task needs at the moment they need it, inside your environment: your cloud account, your data center or an air-gapped network. Names, dates and other identifiers are replaced with placeholders before any AI model sees the text. Compliance becomes part of how the system is built, not just a promise in a policy.</p>
+      <h2>Faster to add the next workflow</h2>
+      <p>Because the core stays the same and your data stays put, adding a new payer, specialty or workflow means adding the rules for it, not rebuilding the integration. Each new piece of work starts from a platform that is already running.</p>
       <p class="article-back"><a href="#/articles">← All articles</a></p>
     </article>
   </div>
@@ -2898,15 +2907,15 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     "ai-teammates": { title: "AI teammates for revenue cycle management | Healtheon.ai", desc: "Meet Healtheon's six AI teammates for eligibility, prior authorization, coding, claims, payment reconciliation, and denials and appeals.", cta: "Six teammates, one case, 45 minutes. Book the walkthrough.", btn: "See Healtheon in action", hide2: true, nav: "platform" },
     "contact": { title: "About Healtheon and book a demo | Healtheon.ai", desc: "Learn about Healtheon's approach to agentic AI in healthcare revenue cycle management, and request a demo.", noCta: true, nav: "contact" },
     "aria": { title: "ARIA, the platform behind Healtheon | Healtheon.ai", desc: "Healtheon's AI coworkers run on ARIA: AI suggests, rules decide, people approve, and everything is recorded.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "platform" },
-    "blog": { title: "Blog: notes from the team | Healtheon.ai", desc: "Short pieces on the choices behind the product: why models suggest and plain code decides, why autonomy is earned and why we left things out.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "articles": { title: "Articles: neuro-symbolic AI for operators | Healtheon.ai", desc: "Longer reads for the people who run revenue cycle operations and have to sign off on what an AI system does.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog": { title: "Blog: notes from the team | Healtheon.ai", desc: "Short pieces on how Healtheon's AI teammates are built and why: rules you can check, responsibility earned in steps, and setup that fits how your revenue cycle really runs.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "articles": { title: "Articles for revenue cycle leaders | Healtheon.ai", desc: "Longer reads for the people who run revenue cycle operations and have to sign off on what an AI system does.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "security": { title: "Security and governance | Healtheon.ai", desc: "Where Healtheon keeps your data, how patient information is handled, how every action is recorded, and the hosting options for your deployment.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-leibniz": { title: "From the Leibniz dream to rules an agent can check | Healtheon.ai", desc: "Why we think logic belongs inside the model, not in the prompt.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-steps": { title: "Why we start every customer in copilot mode | Healtheon.ai", desc: "Trust is earned in steps, and the steps are worth designing.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-no-dropdowns": { title: "Why ARIA has no industry dropdowns | Healtheon.ai", desc: "A product decision that sounds small and changed how we build.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "article-neuro-symbolic": { title: "Neuro-symbolic AI, explained for operators | Healtheon.ai", desc: "What the term means, and why it matters in revenue cycle work.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "article-process": { title: "Learning why experts decide, not only what they do | Healtheon.ai", desc: "Process mining and inverse reinforcement learning, in plain terms.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "article-federated": { title: "Federated by design: keeping data where it lives | Healtheon.ai", desc: "How ARIA reads systems of record without copying them.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-payer-rules-in-code": { title: "Payer rules belong in code, not in a prompt | Healtheon.ai", desc: "Why every action a Healtheon teammate proposes is checked against a cited rule before your team sees it.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-assist-mode-first": { title: "Why every customer starts in Assist Mode | Healtheon.ai", desc: "Trust is earned in steps, and the steps are worth designing.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-no-specialty-dropdowns": { title: "We don't ask you to pick your specialty from a list | Healtheon.ai", desc: "A small product decision that changed how we set up every customer.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "article-neuro-symbolic-ai-rcm": { title: "Neuro-symbolic AI, explained for revenue cycle leaders | Healtheon.ai", desc: "What the term means, and why it matters when a payer or auditor asks how a decision was made.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "article-denial-specialists": { title: "Learning why your best denial specialists decide the way they do | Healtheon.ai", desc: "Process mining and inverse reinforcement learning, in plain terms.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "article-data-stays-in-your-ehr": { title: "Your patient data stays where it already lives | Healtheon.ai", desc: "How Healtheon reads your EHR, practice management and billing systems without copying them.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "cookies": { title: "Cookie policy | Healtheon.ai", desc: "How the Healtheon.ai website uses cookies and browser storage, and how to change your choices.", noCta: true },
     "privacy": { title: "Privacy policy | Healtheon.ai", desc: "What personal information the Healtheon website collects, how it is used, and your choices.", noCta: true },
     "terms": { title: "Terms of use | Healtheon.ai", desc: "The terms that apply to your use of the Healtheon website.", noCta: true }
