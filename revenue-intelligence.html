@@ -898,6 +898,7 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .article blockquote{margin:36px 0;padding:6px 0 6px 22px;border-left:3px solid var(--blue);font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--fg)}
 .article ul{margin:8px 0 0;padding-left:20px;display:grid;gap:12px}
 .article li b{color:var(--fg)}
+.article-meta{font-size:14px !important;color:var(--blue) !important;margin-bottom:22px}
 .article-back{margin-top:56px !important}
 .article-back a{font-weight:600;color:var(--blue)}
 .legal{max-width:760px}
@@ -1054,8 +1055,8 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       <div class="nav-item">
         <button class="nav-link" aria-expanded="false" aria-haspopup="true" data-group="resources">Resources <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg></button>
         <div class="dd" role="menu">
-          <a href="/Healtheon_Website/blog" role="menuitem"><span class="ic" data-i="scroll"></span><div><b>Blog</b><span>Notes from the team on building ARIA</span></div></a>
-          <a href="/Healtheon_Website/articles" role="menuitem"><span class="ic" data-i="file"></span><div><b>Articles</b><span>Longer reads on neuro-symbolic AI</span></div></a>
+          <a href="/Healtheon_Website/blog" role="menuitem"><span class="ic" data-i="scroll"></span><div><b>Blog</b><span>Notes on how our AI teammates work</span></div></a>
+          <a href="/Healtheon_Website/articles" role="menuitem"><span class="ic" data-i="file"></span><div><b>Articles</b><span>Longer reads for revenue cycle leaders</span></div></a>
           <a href="/Healtheon_Website/security" role="menuitem"><span class="ic" data-i="lock"></span><div><b>Security</b><span>How we protect data and decisions</span></div></a>
         </div>
       </div>
@@ -1407,15 +1408,15 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     "claim-scrubbing": { title: "Claim scrubbing and claims management | Healtheon.ai", desc: "Clara, Healtheon's claims management AI teammate: checks every claim against payer rules before it leaves, then watches it all the way to payment.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "solutions" },
     "payment-posting": { title: "Payment posting and reconciliation | Healtheon.ai", desc: "Remy, Healtheon's payment reconciliation AI teammate: reads remittances line by line, matches payments to what was owed, and flags anything paid short.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "solutions" },
     "denial-management": { title: "Denial management and appeals | Healtheon.ai", desc: "Victor, Healtheon's denials and appeals AI teammate: traces each denial to its root cause, drafts the appeal with evidence attached, and sends the lesson upstream.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "solutions" },
-    "blog": { title: "Blog: notes from the team | Healtheon.ai", desc: "Short pieces on the choices behind the product: why models suggest and plain code decides, why autonomy is earned and why we left things out.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "articles": { title: "Articles: neuro-symbolic AI for operators | Healtheon.ai", desc: "Longer reads for the people who run revenue cycle operations and have to sign off on what an AI system does.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog": { title: "Blog: notes from the team | Healtheon.ai", desc: "Short pieces on how Healtheon's AI teammates are built and why: rules you can check, responsibility earned in steps, and setup that fits how your revenue cycle really runs.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "articles": { title: "Articles for revenue cycle leaders | Healtheon.ai", desc: "Longer reads for the people who run revenue cycle operations and have to sign off on what an AI system does.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "security": { title: "Security and governance | Healtheon.ai", desc: "Where Healtheon keeps your data, how patient information is handled, how every action is recorded, and the hosting options for your deployment.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-leibniz": { title: "From the Leibniz dream to rules an agent can check | Healtheon.ai", desc: "Why we think logic belongs inside the model, not in the prompt.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-steps": { title: "Why we start every customer in copilot mode | Healtheon.ai", desc: "Trust is earned in steps, and the steps are worth designing.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-no-dropdowns": { title: "Why ARIA has no industry dropdowns | Healtheon.ai", desc: "A product decision that sounds small and changed how we build.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "article-neuro-symbolic": { title: "Neuro-symbolic AI, explained for operators | Healtheon.ai", desc: "What the term means, and why it matters in revenue cycle work.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "article-process": { title: "Learning why experts decide, not only what they do | Healtheon.ai", desc: "Process mining and inverse reinforcement learning, in plain terms.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "article-federated": { title: "Federated by design: keeping data where it lives | Healtheon.ai", desc: "How ARIA reads systems of record without copying them.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-payer-rules-in-code": { title: "Payer rules belong in code, not in a prompt | Healtheon.ai", desc: "Why every action a Healtheon teammate proposes is checked against a cited rule before your team sees it.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-assist-mode-first": { title: "Why every customer starts in Assist Mode | Healtheon.ai", desc: "Trust is earned in steps, and the steps are worth designing.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-no-specialty-dropdowns": { title: "We don't ask you to pick your specialty from a list | Healtheon.ai", desc: "A small product decision that changed how we set up every customer.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "article-neuro-symbolic-ai-rcm": { title: "Neuro-symbolic AI, explained for revenue cycle leaders | Healtheon.ai", desc: "What the term means, and why it matters when a payer or auditor asks how a decision was made.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "article-denial-specialists": { title: "Learning why your best denial specialists decide the way they do | Healtheon.ai", desc: "Process mining and inverse reinforcement learning, in plain terms.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "article-data-stays-in-your-ehr": { title: "Your patient data stays where it already lives | Healtheon.ai", desc: "How Healtheon reads your EHR, practice management and billing systems without copying them.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "cookies": { title: "Cookie policy | Healtheon.ai", desc: "How the Healtheon.ai website uses cookies and browser storage, and how to change your choices.", noCta: true },
     "privacy": { title: "Privacy policy | Healtheon.ai", desc: "What personal information the Healtheon website collects, how it is used, and your choices.", noCta: true },
     "terms": { title: "Terms of use | Healtheon.ai", desc: "The terms that apply to your use of the Healtheon website.", noCta: true }
