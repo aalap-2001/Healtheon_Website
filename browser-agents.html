@@ -459,8 +459,11 @@ section{position:relative}
 .f label,.f legend{font-size:14px;font-weight:600}
 .f label .opt{font-weight:400;color:var(--fg-2)}
 .f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
-.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FA2B5' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6878' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
 .f textarea{min-height:120px;resize:vertical}
+.f select:invalid{color:var(--fg-2)}
+.f select option{color:var(--fg)}
+.f select:hover{border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
 .f.err input,.f.err select,.f.err textarea{border-color:#D2463C}
 .f .em{font-size:13px;color:#D2463C;min-height:0;display:none}
@@ -1151,7 +1154,7 @@ button,select{font:inherit;color:inherit}
 .ctrls{display:flex;gap:6px;align-items:center}
 .icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s}
 .icon-btn:hover{background:var(--sunk)}
-.speed{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13px var(--sans);padding:0 12px;color:var(--ink);cursor:pointer}
+.speed{display:flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}.speed button{height:32px;min-width:38px;padding:0 9px;border:0;border-radius:999px;background:transparent;font:600 12.5px var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s}.speed button:hover{background:var(--sunk);color:var(--ink)}.speed button[aria-checked=&quot;true&quot;]{background:var(--ink);color:var(--card)}.speed button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .agent-body{display:grid;grid-template-columns:1.45fr 1fr;min-height:560px}
 @media (max-width:900px){.agent-body{grid-template-columns:1fr}}
 
@@ -1471,7 +1474,7 @@ class BrowserAgent{
         &lt;div class=&quot;ctrls&quot;&gt;
           &lt;button class=&quot;icon-btn&quot; data-a=&quot;pause&quot; aria-label=&quot;Pause&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-pause&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
           &lt;button class=&quot;icon-btn&quot; data-a=&quot;restart&quot; aria-label=&quot;Restart&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-restart&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-          &lt;label style=&quot;position:absolute;left:-9999px&quot; for=&quot;spd-${this.m.id}&quot;&gt;Speed&lt;/label&gt;&lt;select class=&quot;speed&quot; id=&quot;spd-${this.m.id}&quot; data-a=&quot;speed&quot;&gt;&lt;option value=&quot;0.7&quot;&gt;0.7×&lt;/option&gt;&lt;option value=&quot;1&quot; selected&gt;1×&lt;/option&gt;&lt;option value=&quot;1.5&quot;&gt;1.5×&lt;/option&gt;&lt;option value=&quot;2.5&quot;&gt;2.5×&lt;/option&gt;&lt;/select&gt;
+          &lt;div class=&quot;speed&quot; role=&quot;radiogroup&quot; aria-label=&quot;Playback speed&quot;&gt;${[0.7, 1, 1.5, 2.5].map(v =&gt; `&lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;${v === 1}&quot; data-spd=&quot;${v}&quot;&gt;${v}×&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;agent-body&quot;&gt;
@@ -1497,7 +1500,7 @@ class BrowserAgent{
       pauseBtn:q(&#x27;[data-a=&quot;pause&quot;]&#x27;),steps:[...this.m.querySelectorAll(&#x27;.jstep&#x27;)],journey:q(&#x27;.journey&#x27;)});
     q(&#x27;[data-a=&quot;restart&quot;]&#x27;).onclick=()=&gt;this.start();
     this.pauseBtn.onclick=()=&gt;{this.setPaused(!this.paused);if(typeof userPaused!==&#x27;undefined&#x27;)userPaused=this.paused};
-    const sp=q(&#x27;[data-a=&quot;speed&quot;]&#x27;);sp.onchange=()=&gt;{this.speed=+sp.value;this.cursor.style.transitionDuration=(600/this.speed)+&#x27;ms&#x27;};
+    const spb=[...this.m.querySelectorAll(&#x27;[data-spd]&#x27;)];spb.forEach(b=&gt;b.onclick=()=&gt;{this.speed=+b.dataset.spd;spb.forEach(x=&gt;x.setAttribute(&#x27;aria-checked&#x27;,x===b));this.cursor.style.transitionDuration=(600/this.speed)+&#x27;ms&#x27;});
   }
   setPaused(p){this.paused=p;this.pauseBtn.innerHTML=`&lt;svg width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;use href=&quot;#i-${p?&#x27;play&#x27;:&#x27;pause&#x27;}&quot;/&gt;&lt;/svg&gt;`;this.pauseBtn.setAttribute(&#x27;aria-label&#x27;,p?&#x27;Play&#x27;:&#x27;Pause&#x27;);}
   async sleep(ms,token){let left=ms/this.speed;while(left&gt;0){await new Promise(r=&gt;setTimeout(r,40));if(token!==this.runId)throw new Cancel();if(!this.paused)left-=40;}}
