@@ -459,8 +459,11 @@ section{position:relative}
 .f label,.f legend{font-size:14px;font-weight:600}
 .f label .opt{font-weight:400;color:var(--fg-2)}
 .f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
-.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FA2B5' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6878' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
 .f textarea{min-height:120px;resize:vertical}
+.f select:invalid{color:var(--fg-2)}
+.f select option{color:var(--fg)}
+.f select:hover{border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
 .f.err input,.f.err select,.f.err textarea{border-color:#D2463C}
 .f .em{font-size:13px;color:#D2463C;min-height:0;display:none}
