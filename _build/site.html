@@ -156,15 +156,6 @@ h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .hero-foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6)}
 .scroll-cue{display:flex;align-items:center;gap:10px}
-.hero-left{display:flex;align-items:center;gap:22px}
-.vid-btn{display:inline-flex;align-items:center;gap:8px;color:inherit;font-size:inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);cursor:pointer}
-.vid-btn:hover{border-color:rgba(255,255,255,.6)}
-.vid-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.vb-i{width:10px;height:10px;position:relative}
-.vb-i::before,.vb-i::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:currentColor;border-radius:1px}
-.vb-i::before{left:1px}.vb-i::after{right:1px}
-.vid-btn[aria-pressed="true"] .vb-i::after{display:none}
-.vid-btn[aria-pressed="true"] .vb-i::before{left:1px;width:0;height:0;background:none;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent currentColor;border-radius:0}
 .scroll-cue i{width:16px;height:24px;border-radius:9px;border:1.5px solid rgba(255,255,255,.45);position:relative;overflow:hidden}
 .scroll-cue i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:5px;margin-left:-1.5px;border-radius:3px;background:#fff;animation:cue 1.8s var(--ease) infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:0}}}
@@ -1098,7 +1089,7 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       </div>
     </div>
     <div class="hero-foot fade-up d3">
-      <span class="hero-left"><span class="scroll-cue mono"><i></i>Scroll</span><button type="button" class="vid-btn mono" id="vidBtn" aria-pressed="false"><span class="vb-i" aria-hidden="true"></span><span class="vb-t">Pause video</span></button></span>
+      <span class="scroll-cue mono"><i></i>Scroll</span>
       <span class="mono">Find the pattern · Put a teammate on it · Approve · Record</span>
     </div>
   </div>
@@ -3342,10 +3333,6 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   const noAuto = reduce || !!(navigator.connection && navigator.connection.saveData);
   let vidPaused = noAuto;
   if (noAuto) { vid.removeAttribute('autoplay'); vid.pause(); }
-  const vidBtn = $('#vidBtn');
-  const syncVidBtn = () => { vidBtn.setAttribute('aria-pressed', vidPaused); $('.vb-t', vidBtn).textContent = vidPaused ? 'Play video' : 'Pause video'; };
-  vidBtn.addEventListener('click', () => { vidPaused = !vidPaused; if (vidPaused) vid.pause(); else vid.play().catch(() => {}); syncVidBtn(); });
-  syncVidBtn();
 
   /* ================= ROUTER ================= */
   const pages = $$('.page');
