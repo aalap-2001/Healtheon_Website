@@ -149,21 +149,6 @@ h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .hero-media::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(8,19,31,.78) 0%,rgba(8,19,31,.68) 40%,rgba(8,19,31,.86) 75%,rgba(8,19,31,.97) 100%),
   linear-gradient(90deg,rgba(8,19,31,.45) 0%,rgba(8,19,31,0) 65%)}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 30%,rgba(46,102,246,.34),transparent 70%),radial-gradient(50% 60% at 8% 100%,rgba(47,163,181,.2),transparent 70%),linear-gradient(180deg,#0A1A2B,#08131F)}
-.hero-in{display:flex;flex-direction:column;min-height:100svh;padding-top:112px;padding-bottom:32px}
-.hero-in .hero-foot{margin-top:36px}
-.hero-split{margin:auto 0;width:100%;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:center}
-.hero-split h1{font-size:clamp(44px,5.3vw,84px);max-width:11ch}
-.hero-split .hero-sub{margin-top:20px}
-.hero-proof .panel{color:#0A1A2B;box-shadow:0 50px 110px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
-.hero-proof .dp-m b{color:#0A1A2B;font-weight:600}
-.hero-proof .dp-bar i{width:0}
-.loaded .hero-proof .dp-bar i{width:var(--w);transition-delay:.9s}
-.hero-more{display:flex;align-items:center;gap:8px;padding:15px 20px;border-top:1px solid var(--rule);font-size:14.5px;font-weight:600;color:var(--blue)}
-.hero-more svg{width:15px;height:15px;transition:transform .3s var(--ease)}
-.hero-more:hover svg{transform:translateX(4px)}
-@media (max-width:900px){.hero-split{grid-template-columns:minmax(0,1fr);gap:36px}.hero-split h1{max-width:14ch}}
-@media (max-width:600px){.hero-proof .dp-row{padding:13px 16px}.hero-proof .dp-row:nth-of-type(n+5){display:none}.hero-proof .dp-h{font-size:14px;align-items:flex-start}.hero-proof .prev{display:none}}
 .hero-grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-in{position:relative;width:100%;padding-bottom:clamp(40px,7vh,88px);padding-top:140px}
 .hero h1{max-width:14ch}
@@ -1188,40 +1173,27 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
 <!-- ================= HOME ================= -->
 <div class="page is-active" data-page="home">
 <section class="hero" data-nav="dark">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-media" aria-hidden="true">
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-5030431-poster.webp">
+      <source src="assets/hero-5030431.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero-grain"></div>
   <div class="wrap hero-in">
-    <div class="hero-split">
-      <div class="hero-copy">
     <h1 class="h-xl">Intelligence that moves revenue <em>forward.</em></h1>
+    <div class="hero-row">
+      <div>
         <p class="hero-sub fade-up d1">Healtheon's Revenue Intelligence shows where your revenue is stuck. Its AI teammates and browser agents then do the work to free it, and your staff approve every submission.</p>
         <div class="hero-actions fade-up d2">
           <a href="/Healtheon_Website/contact?topic=A%20demo#demo" class="btn btn-ghost btn-swap" data-topic="A demo" aria-label="Find your denial patterns: book a demo"><span class="sw-a">Find your denial patterns</span><span class="sw-b" aria-hidden="true">Book a demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
         </div>
-        <p class="fade-up d3" style="margin-top:18px;font-size:14px;color:rgba(255,255,255,.6)">45 minutes. Bring a de-identified denial extract, or just your top payers and denial reasons.</p>
-      </div>
-      <div class="hero-proof fade-up d2">
-        <div class="panel">
-          <div class="panel-top">Denial patterns · last 90 days <span class="ill">Sample data</span></div>
-          <div class="dp-row"><div class="dp-h"><span>CARC 197 · Precertification absent<span class="prev">Preventable</span></span><span class="amt">$412,800</span></div><div class="dp-bar"><i style="--w:100%"></i></div><div class="dp-m">Payer B · Cardiology outpatient · 63 claims · <b>Owner: Patient access</b></div></div>
-          <div class="dp-row"><div class="dp-h"><span>CARC 50 · Not medically necessary</span><span class="amt">$286,450</span></div><div class="dp-bar"><i style="--w:69%"></i></div><div class="dp-m">Payer A · Imaging · 118 claims · <b>Owner: Utilization review</b></div></div>
-          <div class="dp-row"><div class="dp-h"><span>CARC 16 · Missing information<span class="prev">Preventable</span></span><span class="amt">$174,900</span></div><div class="dp-bar"><i style="--w:42%"></i></div><div class="dp-m">Payer C · Emergency department · 204 claims · <b>Owner: Registration</b></div></div>
-          <div class="dp-row"><div class="dp-h"><span>CARC 4 · Modifier inconsistent<span class="prev">Preventable</span></span><span class="amt">$98,320</span></div><div class="dp-bar"><i style="--w:24%"></i></div><div class="dp-m">Payer A · Orthopedics · 57 claims · <b>Owner: Coding</b></div></div>
-          <a class="hero-more" href="/Healtheon_Website/revenue-intelligence">See how each denial is traced <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </div>
+        <p class="fade-up d3" style="margin-top:18px;font-size:14px;color:rgba(255,255,255,.6)">The demo takes 45 minutes on your own denial data, and you leave knowing which patterns cost you the most.</p>
       </div>
     </div>
     <div class="hero-foot fade-up d3">
       <span class="scroll-cue mono"><i></i>Scroll</span>
-      <span class="mono">End-to-end RCM, powered by agentic AI</span>
+      <span class="mono">Find the pattern · Put a teammate on it · Approve · Record</span>
     </div>
-  </div>
-</section>
-
-<section class="who2" aria-label="Choose your organization">
-  <div class="wrap">
-    <a href="/Healtheon_Website/solutions#hospitals"><span class="ic" data-i="hospital"></span><span class="tx"><b>Hospitals and health systems</b>Hold every site and payer to one standard.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-    <a href="/Healtheon_Website/solutions#groups"><span class="ic" data-i="users"></span><span class="tx"><b>Physician groups and clinics</b>Take the repetitive work off a lean team.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 
@@ -1230,29 +1202,11 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
     <h2 class="h-l reveal">Denied claims cost twice</h2>
     <p class="lede reveal r2" style="margin-top:22px;max-width:60ch">The revenue at risk and the work to win it back. Much of that work repeats, because the same payer rule trips the same claims month after month.</p>
     <div class="stats">
-      <div class="stat reveal"><b data-count="25.7" data-prefix="$" data-suffix="B" data-dec="1">$25.7B</b><p>spent by U.S. providers in 2023 fighting denied claims.</p><cite><a href="https://premierinc.com/newsroom/blog/claims-adjudication-costs-providers-25-7-billion" target="_blank" rel="noopener">Premier Inc., 2025&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
+      <div class="stat reveal"><b data-count="25.7" data-prefix="$" data-suffix="B" data-dec="1">$25.7B</b><p>spent by U.S. providers in 2023 fighting denied claims.</p><cite><a href="https://premierinc.com/newsroom/blog/claims-adjudication-costs-providers-25-7-billion" target="_blank" rel="noopener">Premier Inc., 2025 <span aria-hidden="true">↗</span></a></cite></div>
       <div class="stat reveal r2"><b data-count="13" data-suffix=" hrs">13 hrs</b><p>per physician, every week, spent by physicians and staff on prior authorizations.</p><cite><a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener">AMA prior authorization survey, 2025&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
       <div class="stat reveal r3"><b data-count="40" data-suffix="%">40%</b><p>of providers say at least 10% of their claims are denied.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims/" target="_blank" rel="noopener">Experian Health, State of Claims 2026&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
-      <div class="stat reveal r4"><b data-count="68" data-suffix="%">68%</b><p>of providers say submitting clean claims got harder over the past year.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims-2025/" target="_blank" rel="noopener">Experian Health, State of Claims 2025&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
+      <div class="stat reveal r4"><b data-count="68" data-suffix="%">68%</b><p>of providers say submitting clean claims got harder over the past year.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims-2025/" target="_blank" rel="noopener">Experian Health, State of Claims 2025 <span aria-hidden="true">↗</span></a></cite></div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="full-cycle" style="background:var(--bg-2)">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 class="h-l reveal r2">Agentic AI for the whole revenue cycle.</h2></div>
-      <p class="lede reveal r3">A denial often starts upstream, at registration, authorization or coding. Healtheon covers revenue cycle management end to end: six AI teammates do the work at each stage and share one record per account.</p>
-    </div>
-    <ol class="cycle">
-      <li class="reveal"><a class="cyc" href="/Healtheon_Website/eligibility-verification"><span class="cyc-t"><span class="av" data-av="eva"></span></span><h3>Eligibility and verification</h3><p><b>Eva.</b> Checks coverage and benefits before the patient arrives.</p></a></li>
-      <li class="reveal"><a class="cyc" href="/Healtheon_Website/prior-authorization"><span class="cyc-t"><span class="av" data-av="ari"></span></span><h3>Prior authorization</h3><p><b>Ari.</b> Prepares each request with clinical support and tracks it to a decision.</p></a></li>
-      <li class="reveal"><a class="cyc" href="/Healtheon_Website/medical-coding"><span class="cyc-t"><span class="av" data-av="cody"></span></span><h3>Clinical coding</h3><p><b>Cody.</b> Suggests codes with the supporting note text beside each one.</p></a></li>
-      <li class="reveal"><a class="cyc" href="/Healtheon_Website/claim-scrubbing"><span class="cyc-t"><span class="av" data-av="clara"></span></span><h3>Claims management</h3><p><b>Clara.</b> Checks every claim against payer rules, then watches it to payment.</p></a></li>
-      <li class="reveal"><a class="cyc" href="/Healtheon_Website/payment-posting"><span class="cyc-t"><span class="av" data-av="remy"></span></span><h3>Payment reconciliation</h3><p><b>Remy.</b> Matches payments to what was owed and flags anything paid short.</p></a></li>
-      <li class="reveal"><a class="cyc" href="/Healtheon_Website/denial-management"><span class="cyc-t"><span class="av" data-av="victor"></span></span><h3>Denials and appeals</h3><p><b>Victor.</b> Traces the root cause, drafts the appeal and sends the lesson upstream.</p></a></li>
-    </ol>
-    <a href="/Healtheon_Website/browser-agents" class="cyc-ba reveal"><span class="ic" data-i="cursor"></span><span><b>Browser Agents work the payer portals.</b> Lookups, status checks and uploads, in Assist Mode or Managed Automation. Your team approves every submission.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 
@@ -1270,17 +1224,49 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   </div>
 </section>
 
-<section class="sec dark flow-sec" id="architecture" data-nav="dark">
+<!-- 3D architecture -->
+<section class="arch" id="architecture" data-nav="dark" aria-label="How Healtheon fits together">
+  <div class="arch-pin">
+    <div class="arch-bg"></div>
+    <div class="arch-copy">
+      <h2 class="h-l">From your data to an approved action.</h2>
+      <div class="arch-steps" aria-live="polite">
+        <div class="arch-step on"><h3>Connect to what you already run</h3><p>Your EHR, practice management, billing and payer data stay where they are, and your staff keep using the systems they know.</p></div>
+        <div class="arch-step"><h3>One record per account</h3><p>Registration, coverage, documentation, the claim and the remittance come together, so a mismatch between stages is visible to both.</p></div>
+        <div class="arch-step"><h3>Denial patterns, priced in dollars</h3><p>Every denial grouped by payer, reason code, procedure and department, ranked by dollars at risk and by who owns the fix.</p></div>
+        <div class="arch-step"><h3>The teammates do the work</h3><p>Eva, Ari, Cody, Clara, Remy and Victor each handle one stage of the cycle, and browser agents handle the portal screens.</p></div>
+        <div class="arch-step"><h3>People approve what goes out</h3><p>Claim, prior authorization and appeal submissions require explicit approval. Anything outside your limits stops and waits for a person.</p></div>
+        <div class="arch-step"><h3>Every decision is recorded</h3><p>Each action is saved with the rule it followed, the evidence it used and the person who approved it. Leaders can review it by payer, stage and team.</p></div>
+      </div>
+      <div class="arch-scroll" aria-hidden="true"><span class="scroll-cue mono"><i></i>Scroll to explore</span><span class="arch-bar"><b id="archBar"></b></span></div>
+    </div>
+    <div class="arch-scene" id="archScene">
+      <canvas class="particles" id="archParticles" aria-hidden="true"></canvas>
+      <div class="stack" id="stack" aria-hidden="true">
+        <div class="layer" style="--lc:#8FA2B5"><div class="grid"></div><div class="tiles"><i>EHR</i><i>PM</i><i>Billing</i><i>Payer data</i><i>Claims</i><i>Payments</i></div></div>
+        <div class="layer" style="--lc:#2FA3B5"><div class="grid"></div><div class="tiles"><i>Reg.</i><i>Coverage</i><i>Docs</i><i>Claim</i><i>Remit</i><i>Balance</i></div></div>
+        <div class="layer" style="--lc:#2E66F6"><div class="grid"></div><div class="tiles"><i>Payer</i><i>Code</i><i>Dept.</i><i>$ at risk</i><i>Cause</i><i>Owner</i></div></div>
+        <div class="layer" style="--lc:#5B8BFF"><div class="grid"></div><div class="tiles tiles-av"><i class="av" data-av="eva"></i><i class="av" data-av="ari"></i><i class="av" data-av="cody"></i><i class="av" data-av="clara"></i><i class="av" data-av="remy"></i><i class="av" data-av="victor"></i></div></div>
+        <div class="layer" style="--lc:#B6E35A"><div class="grid"></div><div class="tiles"><i>Review</i><i>Approve</i><i>Edit</i><i>Reject</i><i>Limits</i><i>Escalate</i></div></div>
+        <div class="layer" style="--lc:#2FA3B5"><div class="grid"></div><div class="tiles"><i>Rule</i><i>Evidence</i><i>Approver</i><i>Time</i><i>Audit ID</i><i>View</i></div></div>
+      </div>
+      <div class="arch-labels" id="archLabels" aria-hidden="true">
+        <div class="arch-label"><b>Your systems</b></div><div class="arch-label"><b>One record per account</b></div><div class="arch-label"><b>Revenue Intelligence</b></div><div class="arch-label"><b>AI teammates</b></div><div class="arch-label"><b>Your team approves</b></div><div class="arch-label"><b>Decision record</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
   <div class="wrap">
-    <h2 class="h-l reveal">From your data to an approved action.</h2>
-    <ol class="flow6">
-      <li class="reveal"><span class="ic" data-i="hospital"></span><h3>Your systems</h3><p>EHR, practice management, billing and payer data. Your staff keep using them.</p></li>
-      <li class="reveal"><span class="ic" data-i="layers"></span><h3>One record per account</h3><p>Registration, coverage, notes, claim and remittance, read together.</p></li>
-      <li class="reveal"><span class="ic" data-i="search"></span><h3>Revenue Intelligence</h3><p>Denial patterns ranked by dollars, each with an owner.</p></li>
-      <li class="reveal"><span class="ic" data-i="users"></span><h3>AI teammates</h3><p>Six specialists prepare the work. Browser Agents handle the portals.</p></li>
-      <li class="reveal you"><span class="ic" data-i="usercheck"></span><h3>Your team approves</h3><p>Nothing is submitted without a person saying yes.</p></li>
-      <li class="reveal"><span class="ic" data-i="file"></span><h3>Decision record</h3><p>The rule, the evidence and the approver, saved every time.</p></li>
-    </ol>
+    <div class="sec-head">
+      <div><h2 class="h-l reveal r2">Two kinds of AI coworker.</h2></div>
+      <p class="lede reveal r3">Agentic AI means software that does the work instead of only reporting on it: verifying eligibility, correcting claims, drafting appeals. Healtheon splits that work between two kinds of AI coworker, and your team approves what goes out.</p>
+    </div>
+    <div class="cards2">
+      <a href="/Healtheon_Website/ai-teammates" class="card big-card reveal"><div class="avs" style="margin-bottom:22px" data-avs="eva,ari,cody,clara,remy,victor"></div><h3>AI Teammates</h3><p>Specialists for eligibility, prior authorization, coding, claims, payments and denials. Each cites the rule it followed, and your staff approve every submission.</p><span class="link">Meet the teammates <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a href="/Healtheon_Website/browser-agents" class="card big-card reveal r2"><span class="ic" data-i="cursor"></span><h3>Browser Agents</h3><p>They sign in to the payer portals your staff already use and do the screen-by-screen work: lookups, status checks, uploads. They run in Assist Mode or Managed Automation, within limits you set.</p><span class="link">How they work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
   </div>
 </section>
 
@@ -1291,11 +1277,11 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       <p class="lede reveal r3">Each of these is measured against how your workflow performed before Healtheon.</p>
     </div>
     <div class="outcomes">
-      <div class="card reveal"><span class="ic" data-i="shield"></span><h3>Revenue protected</h3><p>Once a denial pattern is found, every claim after it is checked for the same problem before it goes out.</p><p class="meas"><b>Measured by</b>Clean claim rate</p></div>
-      <div class="card reveal r2"><span class="ic" data-i="undo"></span><h3>Revenue recovered</h3><p>Appeals arrive drafted, with the denial quoted, the policy cited and the chart evidence attached, and each one is tracked against its filing deadline.</p><p class="meas"><b>Measured by</b>Appeal overturn rate and dollars recovered</p></div>
-      <div class="card reveal r3"><span class="ic" data-i="route"></span><h3>Denials prevented</h3><p>The fix goes to whoever owns it, whether that is patient access, coding or billing, instead of landing in the denials queue again.</p><p class="meas"><b>Measured by</b>Initial denial rate, by cause</p></div>
-      <div class="card reveal"><span class="ic" data-i="users"></span><h3>Staff on the judgment calls</h3><p>Your most experienced people spend their day on exceptions, payer escalations and patients, not on portal logins.</p><p class="meas"><b>Measured by</b>Staff hours spent in payer portals</p></div>
-      <div class="card reveal r2"><span class="ic" data-i="eye"></span><h3>Visibility</h3><p>Dollars at risk, work in progress and every AI decision, in one view by payer, stage and team.</p><p class="meas"><b>Measured by</b>Days in A/R, by payer and stage</p></div>
+      <div class="card reveal"><span class="ic" data-i="shield"></span><h3>Revenue protected</h3><p>Once a denial pattern is found, every claim after it is checked for the same problem before it goes out.</p></div>
+      <div class="card reveal r2"><span class="ic" data-i="undo"></span><h3>Revenue recovered</h3><p>Appeals arrive drafted, with the denial quoted, the policy cited and the chart evidence attached, and each one is tracked against its filing deadline.</p></div>
+      <div class="card reveal r3"><span class="ic" data-i="route"></span><h3>Denials prevented</h3><p>The fix goes to whoever owns it, whether that is patient access, coding or billing, instead of landing in the denials queue again.</p></div>
+      <div class="card reveal"><span class="ic" data-i="users"></span><h3>Staff on the judgment calls</h3><p>Your most experienced people spend their day on exceptions, payer escalations and patients, not on portal logins.</p></div>
+      <div class="card reveal r2"><span class="ic" data-i="eye"></span><h3>Visibility</h3><p>Dollars at risk, work in progress and every AI decision, in one view by payer, stage and team.</p></div>
     </div>
   </div>
 </section>
@@ -1304,13 +1290,13 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   <div class="wrap agenda">
     <div>
       <h2 class="h-l reveal r2">See it on your own denials.</h2>
-      <p class="lede reveal r3" style="margin-top:20px">45 minutes on your payers and your denials. You'll see which patterns matter most, which ones a teammate could work, and what approval limits would look like for your team.</p>
-      <p class="reveal r3" style="margin-top:16px;color:var(--fg-2);font-size:15.5px">Bring a de-identified denial or remittance extract from the last 6 to 12 months, so we can rank your patterns by dollars. No data ready? Your top payers and denial reasons are enough to start.</p>
+      <p class="lede reveal r3" style="margin-top:20px">45 minutes on your denial data, your payers, your A/R. You'll see your top denial patterns by dollars, which ones a teammate could work, and what approval limits would look like for your team.</p>
+      <p class="reveal r3" style="margin-top:16px;color:var(--fg-2);font-size:15.5px">Bring a de-identified denial or remittance extract from the last 6 to 12 months, or just your top payers and denial reasons if you'd rather start without data.</p>
       <a href="/Healtheon_Website/contact#demo" class="btn btn-primary reveal r4" style="margin-top:28px">Book a demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
     <div class="tl reveal r2">
       <div class="tl-row"><span class="t">0 to 10 min</span><div><b>Your context</b><span>Payers, priorities and how denial work runs today</span><div class="tl-bar"><i style="--w:22%"></i></div></div></div>
-      <div class="tl-row"><span class="t">10 to 35 min</span><div><b>Your denials</b><span>Top patterns and root causes, in dollars if you bring data</span><div class="tl-bar"><i style="--w:78%"></i></div></div></div>
+      <div class="tl-row"><span class="t">10 to 35 min</span><div><b>Your data</b><span>Top denial patterns by dollars and root cause</span><div class="tl-bar"><i style="--w:78%"></i></div></div></div>
       <div class="tl-row"><span class="t">35 to 45 min</span><div><b>Next steps</b><span>Which teammates fit, and what approval limits would look like</span><div class="tl-bar"><i style="--w:100%"></i></div></div></div>
     </div>
   </div>
@@ -1318,12 +1304,12 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
 </div>
 
 <!-- ================= CTA BAND (per page) ================= -->
-<section class="sec" id="ctaSec" hidden style="padding-top:0;padding-bottom:0">
+<section class="sec" id="ctaSec" style="padding-top:0;padding-bottom:0">
   <div class="wrap">
     <div class="band reveal" style="margin-top:clamp(64px,8vw,112px)">
       <canvas id="bandCanvas" aria-hidden="true"></canvas>
       <div>
-        <h2 class="h-l" style="max-width:18ch" id="ctaTitle">Find the pattern. Put a teammate on it.</h2>
+        <h2 class="h-l" style="max-width:18ch" id="ctaTitle">See where your revenue is stuck, and which teammate would start on it.</h2>
         <p>Bring your top payers and denial reasons. In 45 minutes you'll see where the money is going, and which teammate would start on it.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -1412,6 +1398,6 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   </div>
 </div>
 
-<script src="/Healtheon_Website/assets/site-e50c1a1ad7b0.js"></script>
+<script src="/Healtheon_Website/assets/site-d4340740129d.js"></script>
 </body>
 </html>
