@@ -87,12 +87,13 @@ h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .btn-ghost:hover{background:rgba(127,127,127,.12)}
 .btn-light{background:#fff;color:var(--ink)}
 .btn-light:hover{background:var(--paper)}
-.btn-swap{display:inline-grid;justify-items:center}
+.btn-swap{display:inline-grid;justify-items:center;border-width:1.5px;color:#fff}
+.btn-swap:focus-visible{background:var(--blue);border-color:var(--blue)}
 .btn-swap span{grid-area:1/1;display:inline-flex;align-items:center;gap:10px;transition:opacity .2s,transform .3s var(--ease)}
 .btn-swap .sw-b{opacity:0;transform:translateY(10px)}
 .btn-swap:focus-visible .sw-a{opacity:0;transform:translateY(-10px)}
 .btn-swap:focus-visible .sw-b{opacity:1;transform:none}
-@media (hover:hover){.btn-swap:hover .sw-a{opacity:0;transform:translateY(-10px)}.btn-swap:hover .sw-b{opacity:1;transform:none}}
+@media (hover:hover){.btn-swap:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 12px 30px -10px rgba(46,102,246,.85)}.btn-swap:hover .sw-a{opacity:0;transform:translateY(-10px)}.btn-swap:hover .sw-b{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.btn-swap span{transition:none;transform:none!important}}
 .btn-sm{--h:40px;padding:0 18px;font-size:14px}
 
@@ -479,6 +480,7 @@ fieldset.f{border:0}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
 .form-foot small{color:var(--fg-2);font-size:13px;max-width:40ch}
 .btn[disabled]{opacity:.6;pointer-events:none}
+.form-topic{margin-bottom:18px;font-size:15px;font-weight:600}
 .form-alert{display:none;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:#FCEDEC;color:#9A2C24;font-size:14px}
 .form-alert.show{display:block}
 .form-success{position:absolute;inset:0;border-radius:inherit;background:var(--card);display:none;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,56px)}
@@ -1139,17 +1141,12 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       </div>
       <form class="form reveal r2" id="demoForm" novalidate>
         <div class="form-alert" id="formAlert" role="alert" aria-live="assertive">Please fix the highlighted fields.</div>
+        <p class="form-topic" id="formTopic" hidden></p>
         <div class="form-grid">
-          <div class="f"><label for="fn">First name</label><input id="fn" name="firstName" autocomplete="given-name" required><span class="em">Enter your first name.</span></div>
-          <div class="f"><label for="ln">Last name</label><input id="ln" name="lastName" autocomplete="family-name" required><span class="em">Enter your last name.</span></div>
-          <div class="f"><label for="em">Work email</label><input id="em" name="email" type="email" autocomplete="email" required><span class="em">Enter a work email, like name@organization.org.</span></div>
-          <div class="f"><label for="co">Company</label><input id="co" name="company" autocomplete="organization" required><span class="em">Enter your organization's name.</span></div>
-          <div class="f"><label for="jt">Job title</label><input id="jt" name="jobTitle" autocomplete="organization-title" required><span class="em">Enter your job title.</span></div>
-          <div class="f"><label for="ot">Organization type</label><select id="ot" name="orgType" required><option value="">Select one</option><option>Hospital or health system</option><option>Physician group</option><option>Specialty practice</option><option>Ambulatory organization</option><option>Billing or RCM company</option><option>Other healthcare organization</option></select><span class="em">Select your organization type.</span></div>
-          <div class="f"><label for="sz">Number of providers or beds <span class="opt">(optional)</span></label><input id="sz" name="size" inputmode="numeric"><span class="em">Enter a number.</span></div>
-          <div class="f"><label for="pc">Primary challenge</label><select id="pc" name="challenge" required><option value="">Select one</option><option>Eligibility and registration</option><option>Coding and charge capture</option><option>Claims and denials</option><option>Payment posting and reconciliation</option><option>Patient billing and collections</option><option>Visibility and reporting</option><option>Not sure yet</option></select><span class="em">Select the challenge that matters most.</span></div>
-          <div class="f full"><label for="tp">I'm interested in</label><select id="tp" name="topic" required><option>A demo</option><option>The founding partner program</option><option>A security question</option><option>Something else</option></select><span class="em">Choose a topic.</span></div>
-          <div class="f full"><label for="msg">Message <span class="opt">(optional)</span></label><textarea id="msg" name="message" maxlength="1500"></textarea><span class="em">Please keep this under 1,500 characters.</span></div>
+          <div class="f full"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="co">Company name</label><input id="co" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
+          <input type="hidden" id="tp" name="topic" value="A demo">
           <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
         <div class="form-foot">
@@ -1158,7 +1155,7 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
         </div>
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
           <span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L19 8"/></svg></span>
-          <h3>Demo request received</h3>
+          <h3>Request received</h3>
           <p id="okMsg">Thanks. We'll reply by email to find a time.</p>
           <p class="note" id="reviewNote" hidden>Your email app has opened with your request addressed to contact@healtheon.ai. Press send there and we will reply to find a time.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a href="/Healtheon_Website/ai-teammates" class="btn btn-primary btn-sm">Meet the AI teammates while you wait</a><button type="button" class="btn btn-ghost btn-sm" id="formReset">Send another request</button></div>
@@ -1246,10 +1243,9 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
         <h2 id="gateTitle" style="margin-top:10px">Get the full case study</h2>
         <p class="sub" id="gateCase">Enter your details and we'll email you the full case study as a PDF.</p>
         <div class="form-grid">
-          <div class="f"><label for="gfn">First name</label><input id="gfn" name="firstName" autocomplete="given-name" required><span class="em">Enter your first name.</span></div>
-          <div class="f"><label for="gln">Last name</label><input id="gln" name="lastName" autocomplete="family-name" required><span class="em">Enter your last name.</span></div>
-          <div class="f full"><label for="gem">Work email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
-          <div class="f full"><label class="consent"><input type="checkbox" name="optIn"><span>Also send me occasional revenue cycle insights from Healtheon.</span></label></div>
+          <div class="f full"><label for="gnm">Name</label><input id="gnm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="gco">Company name</label><input id="gco" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="gem">Email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
           <div class="hp" aria-hidden="true"><label for="gweb">Website</label><input id="gweb" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
         <button type="submit" class="btn btn-primary" style="margin-top:22px;width:100%;justify-content:center"><span>Email me the case study</span></button>
@@ -1266,6 +1262,6 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   </div>
 </div>
 
-<script src="/Healtheon_Website/assets/site-3499126b45ed.js"></script>
+<script src="/Healtheon_Website/assets/site-47e7198bfe9e.js"></script>
 </body>
 </html>

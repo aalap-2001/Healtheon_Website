@@ -87,12 +87,13 @@ h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .btn-ghost:hover{background:rgba(127,127,127,.12)}
 .btn-light{background:#fff;color:var(--ink)}
 .btn-light:hover{background:var(--paper)}
-.btn-swap{display:inline-grid;justify-items:center}
+.btn-swap{display:inline-grid;justify-items:center;border-width:1.5px;color:#fff}
+.btn-swap:focus-visible{background:var(--blue);border-color:var(--blue)}
 .btn-swap span{grid-area:1/1;display:inline-flex;align-items:center;gap:10px;transition:opacity .2s,transform .3s var(--ease)}
 .btn-swap .sw-b{opacity:0;transform:translateY(10px)}
 .btn-swap:focus-visible .sw-a{opacity:0;transform:translateY(-10px)}
 .btn-swap:focus-visible .sw-b{opacity:1;transform:none}
-@media (hover:hover){.btn-swap:hover .sw-a{opacity:0;transform:translateY(-10px)}.btn-swap:hover .sw-b{opacity:1;transform:none}}
+@media (hover:hover){.btn-swap:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 12px 30px -10px rgba(46,102,246,.85)}.btn-swap:hover .sw-a{opacity:0;transform:translateY(-10px)}.btn-swap:hover .sw-b{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.btn-swap span{transition:none;transform:none!important}}
 .btn-sm{--h:40px;padding:0 18px;font-size:14px}
 
@@ -479,6 +480,7 @@ fieldset.f{border:0}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
 .form-foot small{color:var(--fg-2);font-size:13px;max-width:40ch}
 .btn[disabled]{opacity:.6;pointer-events:none}
+.form-topic{margin-bottom:18px;font-size:15px;font-weight:600}
 .form-alert{display:none;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:#FCEDEC;color:#9A2C24;font-size:14px}
 .form-alert.show{display:block}
 .form-success{position:absolute;inset:0;border-radius:inherit;background:var(--card);display:none;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,56px)}
@@ -1204,10 +1206,9 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
         <h2 id="gateTitle" style="margin-top:10px">Get the full case study</h2>
         <p class="sub" id="gateCase">Enter your details and we'll email you the full case study as a PDF.</p>
         <div class="form-grid">
-          <div class="f"><label for="gfn">First name</label><input id="gfn" name="firstName" autocomplete="given-name" required><span class="em">Enter your first name.</span></div>
-          <div class="f"><label for="gln">Last name</label><input id="gln" name="lastName" autocomplete="family-name" required><span class="em">Enter your last name.</span></div>
-          <div class="f full"><label for="gem">Work email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
-          <div class="f full"><label class="consent"><input type="checkbox" name="optIn"><span>Also send me occasional revenue cycle insights from Healtheon.</span></label></div>
+          <div class="f full"><label for="gnm">Name</label><input id="gnm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="gco">Company name</label><input id="gco" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="gem">Email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
           <div class="hp" aria-hidden="true"><label for="gweb">Website</label><input id="gweb" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
         <button type="submit" class="btn btn-primary" style="margin-top:22px;width:100%;justify-content:center"><span>Email me the case study</span></button>
@@ -1224,6 +1225,6 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   </div>
 </div>
 
-<script src="/Healtheon_Website/assets/site-3499126b45ed.js"></script>
+<script src="/Healtheon_Website/assets/site-47e7198bfe9e.js"></script>
 </body>
 </html>
