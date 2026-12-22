@@ -474,6 +474,7 @@ fieldset.f{border:0}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
 .form-foot small{color:var(--fg-2);font-size:13px;max-width:40ch}
 .btn[disabled]{opacity:.6;pointer-events:none}
+.form-topic{margin-bottom:18px;font-size:15px;font-weight:600}
 .form-alert{display:none;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:#FCEDEC;color:#9A2C24;font-size:14px}
 .form-alert.show{display:block}
 .form-success{position:absolute;inset:0;border-radius:inherit;background:var(--card);display:none;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,56px)}
@@ -2255,17 +2256,12 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
       </div>
       <form class="form reveal r2" id="demoForm" novalidate>
         <div class="form-alert" id="formAlert" role="alert" aria-live="assertive">Please fix the highlighted fields.</div>
+        <p class="form-topic" id="formTopic" hidden></p>
         <div class="form-grid">
-          <div class="f"><label for="fn">First name</label><input id="fn" name="firstName" autocomplete="given-name" required><span class="em">Enter your first name.</span></div>
-          <div class="f"><label for="ln">Last name</label><input id="ln" name="lastName" autocomplete="family-name" required><span class="em">Enter your last name.</span></div>
-          <div class="f"><label for="em">Work email</label><input id="em" name="email" type="email" autocomplete="email" required><span class="em">Enter a work email, like name@organization.org.</span></div>
-          <div class="f"><label for="co">Company</label><input id="co" name="company" autocomplete="organization" required><span class="em">Enter your organization's name.</span></div>
-          <div class="f"><label for="jt">Job title</label><input id="jt" name="jobTitle" autocomplete="organization-title" required><span class="em">Enter your job title.</span></div>
-          <div class="f"><label for="ot">Organization type</label><select id="ot" name="orgType" required><option value="">Select one</option><option>Hospital or health system</option><option>Physician group</option><option>Specialty practice</option><option>Ambulatory organization</option><option>Billing or RCM company</option><option>Other healthcare organization</option></select><span class="em">Select your organization type.</span></div>
-          <div class="f"><label for="sz">Number of providers or beds <span class="opt">(optional)</span></label><input id="sz" name="size" inputmode="numeric"><span class="em">Enter a number.</span></div>
-          <div class="f"><label for="pc">Primary challenge</label><select id="pc" name="challenge" required><option value="">Select one</option><option>Eligibility and registration</option><option>Coding and charge capture</option><option>Claims and denials</option><option>Payment posting and reconciliation</option><option>Patient billing and collections</option><option>Visibility and reporting</option><option>Not sure yet</option></select><span class="em">Select the challenge that matters most.</span></div>
-          <div class="f full"><label for="tp">I'm interested in</label><select id="tp" name="topic" required><option>A demo</option><option>The founding partner program</option><option>A security question</option><option>Something else</option></select><span class="em">Choose a topic.</span></div>
-          <div class="f full"><label for="msg">Message <span class="opt">(optional)</span></label><textarea id="msg" name="message" maxlength="1500"></textarea><span class="em">Please keep this under 1,500 characters.</span></div>
+          <div class="f full"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="co">Company name</label><input id="co" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
+          <input type="hidden" id="tp" name="topic" value="A demo">
           <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
         <div class="form-foot">
@@ -2274,7 +2270,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
         </div>
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
           <span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L19 8"/></svg></span>
-          <h3>Demo request received</h3>
+          <h3>Request received</h3>
           <p id="okMsg">Thanks. We'll reply by email to find a time.</p>
           <p class="note" id="reviewNote" hidden>Your email app has opened with your request addressed to contact@healtheon.ai. Press send there and we will reply to find a time.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a href="#/ai-teammates" class="btn btn-primary btn-sm">Meet the AI teammates while you wait</a><button type="button" class="btn btn-ghost btn-sm" id="formReset">Send another request</button></div>
@@ -2592,14 +2588,14 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <p>Questions about this policy: <a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a>. See also our <a href="#/privacy">Privacy policy</a>.</p>
 </div></section></div>
 <div class="page" data-page="privacy"><section class="sec" style="padding-top:clamp(140px,16vw,200px)"><div class="wrap legal"><h1 class="h-l">Privacy policy</h1>
-<p>Last updated: November 30, 2026.</p>
+<p>Last updated: December 22, 2026.</p>
 <p>This policy explains what personal information Healtheon AI ("Healtheon", "we", "us") collects through this website, how we use it, and the choices you have. It covers this website only, not the Healtheon product, which is governed by each customer's agreement with us.</p>
 <h2>What we collect</h2>
-<p><b>Information you give us.</b> When you request a demo, we ask for your name, work email, organization, organization type, size, job title, your main revenue cycle challenge and an optional message. When you request a case study, we ask for your name, work email and whether you want occasional updates. Please do not include patient information in any form.</p>
+<p><b>Information you give us.</b> When you request a demo or a case study, we ask for your name, company name and email. Please do not include patient information in any form.</p>
 <p><b>Information stored in your browser.</b> The site stores your cookie choices in your browser's local storage so it does not ask again. If you allow preference cookies, it may also remember settings such as the page you were on. We do not currently run analytics or advertising trackers on this site; if we add them, they will only run with your consent.</p>
 <p><b>Information from our providers.</b> The site is hosted on GitHub Pages and loads fonts from Google Fonts. These providers receive standard technical data, such as your IP address and browser type, when your browser requests files from them.</p>
 <h2>How we use it</h2>
-<p>We use the information you give us to respond to your request, arrange and run a demo, send the case study you asked for, and, if you opted in, send occasional revenue cycle insights. We do not sell your personal information.</p>
+<p>We use the information you give us to respond to your request, arrange and run a demo, and send the case study you asked for. We do not sell your personal information.</p>
 <h2>Sharing</h2>
 <p>We share personal information only with service providers who help us run the website and handle email, under obligations to protect it, or where the law requires it.</p>
 <h2>Retention</h2>
@@ -2713,10 +2709,9 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
         <h2 id="gateTitle" style="margin-top:10px">Get the full case study</h2>
         <p class="sub" id="gateCase">Enter your details and we'll email you the full case study as a PDF.</p>
         <div class="form-grid">
-          <div class="f"><label for="gfn">First name</label><input id="gfn" name="firstName" autocomplete="given-name" required><span class="em">Enter your first name.</span></div>
-          <div class="f"><label for="gln">Last name</label><input id="gln" name="lastName" autocomplete="family-name" required><span class="em">Enter your last name.</span></div>
-          <div class="f full"><label for="gem">Work email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
-          <div class="f full"><label class="consent"><input type="checkbox" name="optIn"><span>Also send me occasional revenue cycle insights from Healtheon.</span></label></div>
+          <div class="f full"><label for="gnm">Name</label><input id="gnm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="gco">Company name</label><input id="gco" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="gem">Email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
           <div class="hp" aria-hidden="true"><label for="gweb">Website</label><input id="gweb" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
         <button type="submit" class="btn btn-primary" style="margin-top:22px;width:100%;justify-content:center"><span>Email me the case study</span></button>
@@ -3275,6 +3270,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 
   const mailto = (subject, data) => { const body = Object.entries(data).filter(([k, v]) => v !== '' && v != null).map(([k, v]) => k + ': ' + v).join('\n'); location.href = 'mailto:contact@healtheon.ai?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
   const form = $('#demoForm'), alertBox = $('#formAlert'), submitBtn = $('#submitBtn');
+  const submitLabel = () => $('#tp').value === 'A demo' ? 'Request a demo' : 'Send request';
   wireLive(form);
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -3286,14 +3282,22 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     submitBtn.disabled = true; $('span', submitBtn).textContent = 'Sending…';
     try {
       if (CONFIG.FORM_ENDPOINT) { await post(CONFIG.FORM_ENDPOINT, data); $('#reviewNote').hidden = true; }
-      else { mailto('Demo request: ' + data.company, data); $('#reviewNote').hidden = false; }
-      const okMsg = $('#okMsg'); okMsg.textContent = `Thanks, ${data.firstName.trim()}. We'll reply to `; const okB = document.createElement('b'); okB.textContent = data.email.trim(); okMsg.append(okB, ' to find a time.');
+      else { mailto((data.topic === 'A demo' ? 'Demo request: ' : data.topic + ': ') + data.company, data); $('#reviewNote').hidden = false; }
+      const okMsg = $('#okMsg'); okMsg.textContent = `Thanks, ${data.name.trim()}. We'll reply to `; const okB = document.createElement('b'); okB.textContent = data.email.trim(); okMsg.append(okB, data.topic === 'A demo' ? ' to find a time.' : '.');
       form.classList.add('done'); $('.form-success', form).focus();
     } catch (err) { alertBox.textContent = 'Something went wrong while sending. Please try again, or email contact@healtheon.ai.'; alertBox.classList.add('show'); }
-    finally { submitBtn.disabled = false; $('span', submitBtn).textContent = 'Request a demo'; }
+    finally { submitBtn.disabled = false; $('span', submitBtn).textContent = submitLabel(); }
   });
-  $('#formReset').addEventListener('click', () => { form.reset(); form.classList.remove('done'); alertBox.classList.remove('show'); $('#fn').focus(); });
-  const setTopic = t => { if (!t) return; const sel = $('#tp'); const o = [...sel.options].find(o => t.toLowerCase().includes(o.text.toLowerCase().replace(/^(a|the) /, '').split(' ')[0])); if (o) sel.value = o.value; };
+  $('#formReset').addEventListener('click', () => { form.reset(); form.classList.remove('done'); alertBox.classList.remove('show'); $('#nm').focus(); });
+  // Every form collects the same three fields. The topic comes from the button the visitor clicked.
+  const TOPICS = { founding: 'Founding partner program', security: 'A security question' };
+  const setTopic = t => {
+    if (!t) return;
+    const k = Object.keys(TOPICS).find(k => t.toLowerCase().includes(k)), line = $('#formTopic');
+    $('#tp').value = k ? TOPICS[k] : 'A demo';
+    line.hidden = !k; line.textContent = k ? 'About: ' + TOPICS[k].replace(/^A /, '').replace(/^./, c => c.toUpperCase()) : '';
+    $('span', submitBtn).textContent = submitLabel();
+  };
   $$('[data-topic]').forEach(a => a.addEventListener('click', () => setTopic(a.dataset.topic)));
   try { setTopic(new URLSearchParams(location.search).get('topic')); } catch (e) {}
 
@@ -3312,7 +3316,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     const bad = $$('input', gateForm).filter(el => el.type !== 'checkbox' && !el.closest('.hp') && !checkField(el));
     if (bad.length) { bad[0].focus(); return; }
     const data = Object.fromEntries(new FormData(gateForm)); if (data.website) return; delete data.website;
-    data.caseStudy = gateCase.id; data.optIn = !!data.optIn;
+    data.caseStudy = gateCase.id;
     const btn = $('button[type=submit]', gateForm); btn.disabled = true;
     try {
       if (CONFIG.CASE_STUDY_ENDPOINT) { await post(CONFIG.CASE_STUDY_ENDPOINT, data); $('#gateNote').hidden = true; }
