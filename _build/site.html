@@ -143,6 +143,21 @@ h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .hero-media::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(8,19,31,.78) 0%,rgba(8,19,31,.68) 40%,rgba(8,19,31,.86) 75%,rgba(8,19,31,.97) 100%),
   linear-gradient(90deg,rgba(8,19,31,.45) 0%,rgba(8,19,31,0) 65%)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 30%,rgba(46,102,246,.34),transparent 70%),radial-gradient(50% 60% at 8% 100%,rgba(47,163,181,.2),transparent 70%),linear-gradient(180deg,#0A1A2B,#08131F)}
+.hero-in{display:flex;flex-direction:column;min-height:100svh;padding-top:112px;padding-bottom:32px}
+.hero-in .hero-foot{margin-top:36px}
+.hero-split{margin:auto 0;width:100%;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+.hero-split h1{font-size:clamp(44px,5.3vw,84px);max-width:11ch}
+.hero-split .hero-sub{margin-top:20px}
+.hero-proof .panel{color:#0A1A2B;box-shadow:0 50px 110px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
+.hero-proof .dp-m b{color:#0A1A2B;font-weight:600}
+.hero-proof .dp-bar i{width:0}
+.loaded .hero-proof .dp-bar i{width:var(--w);transition-delay:.9s}
+.hero-more{display:flex;align-items:center;gap:8px;padding:15px 20px;border-top:1px solid var(--rule);font-size:14.5px;font-weight:600;color:var(--blue)}
+.hero-more svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.hero-more:hover svg{transform:translateX(4px)}
+@media (max-width:900px){.hero-split{grid-template-columns:minmax(0,1fr);gap:36px}.hero-split h1{max-width:14ch}}
+@media (max-width:600px){.hero-proof .dp-row{padding:13px 16px}.hero-proof .dp-row:nth-of-type(n+5){display:none}.hero-proof .dp-h{font-size:14px;align-items:flex-start}.hero-proof .prev{display:none}}
 .hero-grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-in{position:relative;width:100%;padding-bottom:clamp(40px,7vh,88px);padding-top:140px}
 .hero h1{max-width:14ch}
@@ -432,6 +447,17 @@ section{position:relative}
 .about-hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(48px,6vw,80px)}
 .about-img{border-radius:var(--r-l);overflow:hidden;min-height:420px;position:relative}
 .about-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.h-l{text-wrap:balance}
+@media (max-width:600px){.big-card.card{min-height:0}.agent-frame{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}}
+/* Full-width photo with white text on it */
+.photo-text{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,46vw,600px);background:#0A1A2B}
+.photo-text.top{align-items:flex-start}
+.photo-text img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo-text::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(6,16,28,.9),rgba(6,16,28,.62) 38%,rgba(6,16,28,.12) 78%)}
+.photo-text.top::after{background:linear-gradient(to bottom,rgba(6,16,28,.86),rgba(6,16,28,.6) 34%,rgba(6,16,28,.08) 72%)}
+.photo-text .pt-copy{padding:clamp(24px,4vw,56px);max-width:820px;color:#fff}
+.photo-text .pt-copy :is(h2,h3,p){color:#fff}
+.photo-text .pt-copy :is(h2,h3){text-wrap:balance}
 .about-img.par img{height:120%;top:-10%;will-change:transform}
 .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(64px,8vw,112px)}
 .about-grid h3{font-size:22px;margin-bottom:12px}
@@ -450,6 +476,7 @@ section{position:relative}
 .f{display:grid;gap:8px;align-content:start}
 .f.full{grid-column:1/-1}
 .f label,.f legend{font-size:14px;font-weight:600}
+.f label .req{color:#D2463C}
 .f label .opt{font-weight:400;color:var(--fg-2)}
 .f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
 .f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6878' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
@@ -653,12 +680,53 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .dark .card{background:rgba(255,255,255,.04);border-color:var(--line-dark)}
 .card.ink{background:var(--ink);color:#E9EEF4;border-color:transparent}
 .card.ink p{color:#93A5B8}
+.flow-sec{padding-bottom:clamp(40px,5vw,72px)}
+.flow-sec + .sec.dark{padding-top:clamp(40px,5vw,72px)}
+.flow6{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(40px,5vw,64px);position:relative}
+.flow6::before{content:"";position:absolute;left:24px;right:calc(100%/6 - 24px);top:24px;height:2px;background:linear-gradient(90deg,#2FA3B5,var(--blue) 60%,var(--lime))}
+.flow6 li{padding-right:20px;position:relative}
+.flow6 .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#12263B;border:2px solid #2B4A6B;color:#CFE0F5;margin:0 0 20px}
+.flow6 .ic svg{width:21px;height:21px}
+.flow6 .you .ic{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.flow6 h3{font-size:18px;line-height:1.25;margin-bottom:8px}
+.flow6 p{font-size:15px;color:#A5B5C6}
+@media (max-width:900px){.flow6{grid-template-columns:1fr;gap:26px}.flow6::before{left:23px;right:auto;top:24px;bottom:40px;width:2px;height:auto;background:linear-gradient(180deg,#2FA3B5,var(--blue) 60%,var(--lime))}.flow6 li{padding:0 0 0 68px;min-height:48px}.flow6 .ic{position:absolute;left:0;top:0}}
+.who2{padding:clamp(40px,5vw,64px) 0 0}
+.who2 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who2 a{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:24px 26px;border-radius:var(--r-l);background:var(--card);border:1px solid var(--rule);transition:border-color .25s,transform .35s var(--ease)}
+.who2 a:hover{border-color:var(--blue);transform:translateY(-3px)}
+.who2 .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);margin:0}
+.who2 .ic svg{width:22px;height:22px}
+.who2 b{display:block;font-size:19px;font-weight:600;margin-bottom:4px}
+.who2 span span,.who2 .tx{color:var(--fg-2);font-size:15.5px}
+.who2 .tx b{color:var(--fg)}
+.who2 a>svg{width:18px;height:18px;color:var(--blue)}
+@media (max-width:760px){.who2 .wrap{grid-template-columns:1fr;gap:10px}.who2 a{padding:18px 20px;gap:14px}}
+.cycle{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cycle li{display:grid}
+.cyc{display:flex;flex-direction:column;padding:26px;border-radius:var(--r-l);background:var(--bg);border:1px solid var(--rule);transition:border-color .25s,transform .35s var(--ease)}
+.cyc:hover{border-color:var(--blue);transform:translateY(-3px)}
+.cyc-t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.cyc .av{width:56px;height:56px;border-radius:50%}
+.cyc .n{font-size:14px;color:var(--blue)}
+.cyc h3{font-size:21px;margin-bottom:8px}
+.cyc p{font-size:15.5px;color:var(--fg-2)}
+.cyc p b{color:var(--fg);font-weight:600}
+.cyc-ba{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:16px;padding:20px 26px;border-radius:var(--r-l);border:1px solid var(--rule);background:var(--bg);font-size:15.5px;color:var(--fg-2);transition:border-color .25s}
+.cyc-ba:hover{border-color:var(--blue)}
+.cyc-ba b{color:var(--fg);font-weight:600}
+.cyc-ba>svg{width:18px;height:18px;color:var(--blue)}
+.cyc-ba .ic{margin:0}
+@media (max-width:900px){.cycle{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.cycle{grid-template-columns:1fr;gap:10px}.cyc{padding:20px}.cyc-t{margin-bottom:14px}.cyc-ba{padding:18px 20px;gap:14px}}
 .big-card{min-height:360px}
 .big-card .num{font-size:clamp(64px,7vw,110px);font-weight:600;letter-spacing:-.05em;line-height:.9;color:var(--blue);opacity:.16;position:absolute;right:24px;top:16px}
 
 /* Outcomes */
 .outcomes{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.outcomes .card{grid-column:span 2}
+.outcomes .card{grid-column:span 2;display:flex;flex-direction:column}
+.outcomes .meas{margin-top:auto;padding-top:18px;font-size:15px;color:#fff}
+.outcomes .meas b{display:block;font-size:13px;font-weight:500;color:#93A5B8;margin-bottom:2px}
 .outcomes .card:nth-child(4),.outcomes .card:nth-child(5){grid-column:span 3}
 
 /* Demo agenda */
@@ -776,6 +844,26 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .give .card.ink li::before{background:var(--lime)}
 
 /* Case studies */
+.feat{display:grid;gap:16px}
+.case.fcase{display:grid;grid-template-columns:1.05fr 1fr;gap:28px clamp(28px,4vw,64px);padding:clamp(24px,3vw,40px)}
+.fcase:hover{transform:none}
+.fcase .case-top{justify-content:flex-start;gap:12px;margin-bottom:20px}
+.fcase h2{font-size:clamp(24px,2.3vw,32px);line-height:1.15;margin-bottom:12px}
+.fcase>div>p{font-size:16.5px}
+.fcase .flow-chips{margin-top:22px}
+.fcase dl{display:grid;align-content:center}
+.fcase dl div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.fcase dl div:last-child{border-bottom:0}
+.fcase dt{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.fcase dd{margin:0;font-size:16px}
+.more{margin-top:24px;border-top:1px solid var(--rule)}
+.more article{display:grid;grid-template-columns:190px 1fr auto;gap:12px 28px;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}
+.more .pill{justify-self:start}
+.more h3{font-size:20px;margin-bottom:6px}
+.more p{color:var(--fg-2);font-size:15.5px;max-width:68ch}
+.more .get{font-weight:600;font-size:14.5px;color:var(--blue);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.more .get svg,.fcase .get svg{width:15px;height:15px}
+@media (max-width:900px){.case.fcase,.more article{grid-template-columns:1fr}}
 .case-group{margin-top:clamp(48px,6vw,72px)}
 .case-group h3.gh{font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;margin-bottom:20px;display:flex;align-items:baseline;gap:12px}
 .case-group h3.gh small{font-family:var(--f-mono);font-size:13px;letter-spacing:0;color:var(--fg-2);font-weight:400}
@@ -856,6 +944,14 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .modes .card h3 small{display:block;font-family:var(--f-mono);font-size:13px;letter-spacing:0;color:var(--blue);font-weight:500;margin-bottom:8px}
 .modes-note{margin-top:14px;font-size:15px;color:var(--fg-2);display:flex;gap:10px;align-items:center}
+#audPanels .sol-panel{grid-template-columns:1fr;min-height:0}
+#audPanels .pt-copy h3{font-size:clamp(30px,3.6vw,48px);line-height:1.08;margin-bottom:14px}
+#audPanels .pt-copy p{font-size:clamp(16px,1.3vw,18px);line-height:1.55;max-width:62ch}
+.aud-body{display:grid;grid-template-columns:1fr 1fr;gap:8px clamp(32px,5vw,72px);align-items:start}
+.aud-body .pains,.aud-body .aud-helps{margin-top:0;border-top:0;padding-top:0}
+.aud-body .btn{justify-self:start}
+#audPanels .photo-text{min-height:clamp(440px,46vw,600px)}
+@media (max-width:760px){#audPanels .photo-text{min-height:540px}#audPanels .photo-text::after{background:linear-gradient(to top,rgba(6,16,28,.94),rgba(6,16,28,.8) 46%,rgba(6,16,28,.05) 78%)}.aud-body{grid-template-columns:1fr;gap:24px}}
 .aud-helps{list-style:none;display:grid;gap:14px;margin-top:22px;border-top:1px solid var(--rule);padding-top:22px}
 .aud-helps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;font-size:15.5px}
 .aud-helps .avs .av{width:34px;height:34px}
@@ -1044,9 +1140,9 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       <div class="nav-item">
         <button class="nav-link" aria-expanded="false" aria-haspopup="true" data-group="solutions">Solutions <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg></button>
         <div class="dd" role="menu">
-          <a href="#/solutions" role="menuitem"><span class="ic" data-i="grid"></span><div><b>Our solution</b><span>Agentic AI coworkers across the cycle</span></div></a>
+          <a href="#/solutions" role="menuitem"><span class="ic" data-i="grid"></span><div><b>Our solution</b><span>Agentic AI across the cycle</span></div></a>
           <a href="#/solutions/audiences" role="menuitem"><span class="ic" data-i="hospital"></span><div><b>Who we serve</b><span>Hospitals, groups, RCM teams and CFOs</span></div></a>
-          <a href="#/case-studies" role="menuitem"><span class="ic" data-i="file"></span><div><b>Case studies</b><span>One problem, start to finish</span></div></a>
+          <a href="#/case-studies" role="menuitem"><span class="ic" data-i="file"></span><div><b>Scenarios</b><span>One problem, start to finish</span></div></a>
           <a href="#/founding-partners" role="menuitem"><span class="ic" data-i="handshake"></span><div><b>Founding partners</b><span>Shape Healtheon on real work</span></div></a>
         </div>
       </div>
@@ -1070,7 +1166,7 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
 
 <nav class="mmenu" id="mmenu" aria-label="Mobile">
   <details><summary>Platform</summary><div><a href="#/revenue-intelligence">Revenue Intelligence</a><a href="#/ai-teammates">AI Teammates</a><a href="#/browser-agents">Browser Agents</a><a href="#/aria">ARIA platform</a></div></details>
-  <details><summary>Solutions</summary><div><a href="#/solutions">Our solution</a><a href="#/solutions/audiences">Who we serve</a><a href="#/case-studies">Case studies</a><a href="#/founding-partners">Founding partners</a></div></details>
+  <details><summary>Solutions</summary><div><a href="#/solutions">Our solution</a><a href="#/solutions/audiences">Who we serve</a><a href="#/case-studies">Scenarios</a><a href="#/founding-partners">Founding partners</a></div></details>
   <details><summary>Resources</summary><div><a href="#/blog">Blog</a><a href="#/articles">Articles</a><a href="#/security">Security</a></div></details>
   <a href="#/trust">Trust</a>
   <a href="#/contact">About</a>
@@ -1082,27 +1178,40 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
 <!-- ================= HOME ================= -->
 <div class="page" data-page="home">
 <section class="hero" data-nav="dark">
-  <div class="hero-media" aria-hidden="true">
-    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-5030431-poster.webp">
-      <source src="assets/hero-5030431.mp4" type="video/mp4">
-    </video>
-  </div>
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-grain"></div>
   <div class="wrap hero-in">
+    <div class="hero-split">
+      <div class="hero-copy">
     <h1 class="h-xl">Intelligence that moves revenue <em>forward.</em></h1>
-    <div class="hero-row">
-      <div>
         <p class="hero-sub fade-up d1">Healtheon's Revenue Intelligence shows where your revenue is stuck. Its AI teammates and browser agents then do the work to free it, and your staff approve every submission.</p>
         <div class="hero-actions fade-up d2">
           <a href="#/contact/demo" class="btn btn-ghost btn-swap" data-topic="A demo" aria-label="Find your denial patterns: book a demo"><span class="sw-a">Find your denial patterns</span><span class="sw-b" aria-hidden="true">Book a demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
         </div>
-        <p class="fade-up d3" style="margin-top:18px;font-size:14px;color:rgba(255,255,255,.6)">The demo takes 45 minutes on your own denial data, and you leave knowing which patterns cost you the most.</p>
+        <p class="fade-up d3" style="margin-top:18px;font-size:14px;color:rgba(255,255,255,.6)">45 minutes. Bring a de-identified denial extract, or just your top payers and denial reasons.</p>
+      </div>
+      <div class="hero-proof fade-up d2">
+        <div class="panel">
+          <div class="panel-top">Denial patterns · last 90 days <span class="ill">Sample data</span></div>
+          <div class="dp-row"><div class="dp-h"><span>CARC 197 · Precertification absent<span class="prev">Preventable</span></span><span class="amt">$412,800</span></div><div class="dp-bar"><i style="--w:100%"></i></div><div class="dp-m">Payer B · Cardiology outpatient · 63 claims · <b>Owner: Patient access</b></div></div>
+          <div class="dp-row"><div class="dp-h"><span>CARC 50 · Not medically necessary</span><span class="amt">$286,450</span></div><div class="dp-bar"><i style="--w:69%"></i></div><div class="dp-m">Payer A · Imaging · 118 claims · <b>Owner: Utilization review</b></div></div>
+          <div class="dp-row"><div class="dp-h"><span>CARC 16 · Missing information<span class="prev">Preventable</span></span><span class="amt">$174,900</span></div><div class="dp-bar"><i style="--w:42%"></i></div><div class="dp-m">Payer C · Emergency department · 204 claims · <b>Owner: Registration</b></div></div>
+          <div class="dp-row"><div class="dp-h"><span>CARC 4 · Modifier inconsistent<span class="prev">Preventable</span></span><span class="amt">$98,320</span></div><div class="dp-bar"><i style="--w:24%"></i></div><div class="dp-m">Payer A · Orthopedics · 57 claims · <b>Owner: Coding</b></div></div>
+          <a class="hero-more" href="#/revenue-intelligence">See how each denial is traced <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
       </div>
     </div>
     <div class="hero-foot fade-up d3">
       <span class="scroll-cue mono"><i></i>Scroll</span>
-      <span class="mono">Find the pattern · Put a teammate on it · Approve · Record</span>
+      <span class="mono">End-to-end RCM, powered by agentic AI</span>
     </div>
+  </div>
+</section>
+
+<section class="who2" aria-label="Choose your organization">
+  <div class="wrap">
+    <a href="#/solutions/hospitals"><span class="ic" data-i="hospital"></span><span class="tx"><b>Hospitals and health systems</b>Hold every site and payer to one standard.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a href="#/solutions/groups"><span class="ic" data-i="users"></span><span class="tx"><b>Physician groups and clinics</b>Take the repetitive work off a lean team.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 
@@ -1111,11 +1220,29 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
     <h2 class="h-l reveal">Denied claims cost twice</h2>
     <p class="lede reveal r2" style="margin-top:22px;max-width:60ch">The revenue at risk and the work to win it back. Much of that work repeats, because the same payer rule trips the same claims month after month.</p>
     <div class="stats">
-      <div class="stat reveal"><b data-count="25.7" data-prefix="$" data-suffix="B" data-dec="1">$25.7B</b><p>spent by U.S. providers in 2023 fighting denied claims.</p><cite><a href="https://premierinc.com/newsroom/blog/claims-adjudication-costs-providers-25-7-billion" target="_blank" rel="noopener">Premier Inc., 2025 <span aria-hidden="true">↗</span></a></cite></div>
-      <div class="stat reveal r2"><b data-count="13" data-suffix=" hrs">13 hrs</b><p>a week spent by physicians and staff on prior authorizations.</p><cite><a href="https://www.ama-assn.org/practice-management/prior-authorization/fixing-prior-auth-nearly-40-prior-authorizations-week-way" target="_blank" rel="noopener">AMA prior authorization survey, 2024 <span aria-hidden="true">↗</span></a></cite></div>
-      <div class="stat reveal r3"><b data-count="41" data-suffix="%">41%</b><p>of providers say at least 10% of their claims are denied.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims-2025/" target="_blank" rel="noopener">Experian Health, State of Claims 2025 <span aria-hidden="true">↗</span></a></cite></div>
-      <div class="stat reveal r4"><b data-count="68" data-suffix="%">68%</b><p>of providers say submitting clean claims got harder over the past year.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims-2025/" target="_blank" rel="noopener">Experian Health, State of Claims 2025 <span aria-hidden="true">↗</span></a></cite></div>
+      <div class="stat reveal"><b data-count="25.7" data-prefix="$" data-suffix="B" data-dec="1">$25.7B</b><p>spent by U.S. providers in 2023 fighting denied claims.</p><cite><a href="https://premierinc.com/newsroom/blog/claims-adjudication-costs-providers-25-7-billion" target="_blank" rel="noopener">Premier Inc., 2025&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
+      <div class="stat reveal r2"><b data-count="13" data-suffix=" hrs">13 hrs</b><p>per physician, every week, spent by physicians and staff on prior authorizations.</p><cite><a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians" target="_blank" rel="noopener">AMA prior authorization survey, 2025&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
+      <div class="stat reveal r3"><b data-count="40" data-suffix="%">40%</b><p>of providers say at least 10% of their claims are denied.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims/" target="_blank" rel="noopener">Experian Health, State of Claims 2026&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
+      <div class="stat reveal r4"><b data-count="68" data-suffix="%">68%</b><p>of providers say submitting clean claims got harder over the past year.</p><cite><a href="https://www.experian.com/blogs/healthcare/state-of-claims-2025/" target="_blank" rel="noopener">Experian Health, State of Claims 2025&nbsp;<span aria-hidden="true">↗</span></a></cite></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="full-cycle" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 class="h-l reveal r2">Agentic AI for the whole revenue cycle.</h2></div>
+      <p class="lede reveal r3">A denial often starts upstream, at registration, authorization or coding. Healtheon covers revenue cycle management end to end: six AI teammates do the work at each stage and share one record per account.</p>
+    </div>
+    <ol class="cycle">
+      <li class="reveal"><a class="cyc" href="#/eligibility-verification"><span class="cyc-t"><span class="av" data-av="eva"></span></span><h3>Eligibility and verification</h3><p><b>Eva.</b> Checks coverage and benefits before the patient arrives.</p></a></li>
+      <li class="reveal"><a class="cyc" href="#/prior-authorization"><span class="cyc-t"><span class="av" data-av="ari"></span></span><h3>Prior authorization</h3><p><b>Ari.</b> Prepares each request with clinical support and tracks it to a decision.</p></a></li>
+      <li class="reveal"><a class="cyc" href="#/medical-coding"><span class="cyc-t"><span class="av" data-av="cody"></span></span><h3>Clinical coding</h3><p><b>Cody.</b> Suggests codes with the supporting note text beside each one.</p></a></li>
+      <li class="reveal"><a class="cyc" href="#/claim-scrubbing"><span class="cyc-t"><span class="av" data-av="clara"></span></span><h3>Claims management</h3><p><b>Clara.</b> Checks every claim against payer rules, then watches it to payment.</p></a></li>
+      <li class="reveal"><a class="cyc" href="#/payment-posting"><span class="cyc-t"><span class="av" data-av="remy"></span></span><h3>Payment reconciliation</h3><p><b>Remy.</b> Matches payments to what was owed and flags anything paid short.</p></a></li>
+      <li class="reveal"><a class="cyc" href="#/denial-management"><span class="cyc-t"><span class="av" data-av="victor"></span></span><h3>Denials and appeals</h3><p><b>Victor.</b> Traces the root cause, drafts the appeal and sends the lesson upstream.</p></a></li>
+    </ol>
+    <a href="#/browser-agents" class="cyc-ba reveal"><span class="ic" data-i="cursor"></span><span><b>Browser Agents work the payer portals.</b> Lookups, status checks and uploads, in Assist Mode or Managed Automation. Your team approves every submission.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 
@@ -1133,49 +1260,17 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   </div>
 </section>
 
-<!-- 3D architecture -->
-<section class="arch" id="architecture" data-nav="dark" aria-label="How Healtheon fits together">
-  <div class="arch-pin">
-    <div class="arch-bg"></div>
-    <div class="arch-copy">
-      <h2 class="h-l">From your data to an approved action.</h2>
-      <div class="arch-steps" aria-live="polite">
-        <div class="arch-step on"><h3>Connect to what you already run</h3><p>Your EHR, practice management, billing and payer data stay where they are, and your staff keep using the systems they know.</p></div>
-        <div class="arch-step"><h3>One record per account</h3><p>Registration, coverage, documentation, the claim and the remittance come together, so a mismatch between stages is visible to both.</p></div>
-        <div class="arch-step"><h3>Denial patterns, priced in dollars</h3><p>Every denial grouped by payer, reason code, procedure and department, ranked by dollars at risk and by who owns the fix.</p></div>
-        <div class="arch-step"><h3>The teammates do the work</h3><p>Eva, Ari, Cody, Clara, Remy and Victor each handle one stage of the cycle, and browser agents handle the portal screens.</p></div>
-        <div class="arch-step"><h3>People approve what goes out</h3><p>Claim, prior authorization and appeal submissions require explicit approval. Anything outside your limits stops and waits for a person.</p></div>
-        <div class="arch-step"><h3>Every decision is recorded</h3><p>Each action is saved with the rule it followed, the evidence it used and the person who approved it. Leaders can review it by payer, stage and team.</p></div>
-      </div>
-      <div class="arch-scroll" aria-hidden="true"><span class="scroll-cue mono"><i></i>Scroll to explore</span><span class="arch-bar"><b id="archBar"></b></span></div>
-    </div>
-    <div class="arch-scene" id="archScene">
-      <canvas class="particles" id="archParticles" aria-hidden="true"></canvas>
-      <div class="stack" id="stack" aria-hidden="true">
-        <div class="layer" style="--lc:#8FA2B5"><div class="grid"></div><div class="tiles"><i>EHR</i><i>PM</i><i>Billing</i><i>Payer data</i><i>Claims</i><i>Payments</i></div></div>
-        <div class="layer" style="--lc:#2FA3B5"><div class="grid"></div><div class="tiles"><i>Reg.</i><i>Coverage</i><i>Docs</i><i>Claim</i><i>Remit</i><i>Balance</i></div></div>
-        <div class="layer" style="--lc:#2E66F6"><div class="grid"></div><div class="tiles"><i>Payer</i><i>Code</i><i>Dept.</i><i>$ at risk</i><i>Cause</i><i>Owner</i></div></div>
-        <div class="layer" style="--lc:#5B8BFF"><div class="grid"></div><div class="tiles tiles-av"><i class="av" data-av="eva"></i><i class="av" data-av="ari"></i><i class="av" data-av="cody"></i><i class="av" data-av="clara"></i><i class="av" data-av="remy"></i><i class="av" data-av="victor"></i></div></div>
-        <div class="layer" style="--lc:#B6E35A"><div class="grid"></div><div class="tiles"><i>Review</i><i>Approve</i><i>Edit</i><i>Reject</i><i>Limits</i><i>Escalate</i></div></div>
-        <div class="layer" style="--lc:#2FA3B5"><div class="grid"></div><div class="tiles"><i>Rule</i><i>Evidence</i><i>Approver</i><i>Time</i><i>Audit ID</i><i>View</i></div></div>
-      </div>
-      <div class="arch-labels" id="archLabels" aria-hidden="true">
-        <div class="arch-label"><b>Your systems</b></div><div class="arch-label"><b>One record per account</b></div><div class="arch-label"><b>Revenue Intelligence</b></div><div class="arch-label"><b>AI teammates</b></div><div class="arch-label"><b>Your team approves</b></div><div class="arch-label"><b>Decision record</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
+<section class="sec dark flow-sec" id="architecture" data-nav="dark">
   <div class="wrap">
-    <div class="sec-head">
-      <div><h2 class="h-l reveal r2">Two kinds of AI coworker.</h2></div>
-      <p class="lede reveal r3">Agentic AI means software that does the work instead of only reporting on it: verifying eligibility, correcting claims, drafting appeals. Healtheon splits that work between two kinds of AI coworker, and your team approves what goes out.</p>
-    </div>
-    <div class="cards2">
-      <a href="#/ai-teammates" class="card big-card reveal"><div class="avs" style="margin-bottom:22px" data-avs="eva,ari,cody,clara,remy,victor"></div><h3>AI Teammates</h3><p>Specialists for eligibility, prior authorization, coding, claims, payments and denials. Each cites the rule it followed, and your staff approve every submission.</p><span class="link">Meet the teammates <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a href="#/browser-agents" class="card big-card reveal r2"><span class="ic" data-i="cursor"></span><h3>Browser Agents</h3><p>They sign in to the payer portals your staff already use and do the screen-by-screen work: lookups, status checks, uploads. They run in Assist Mode or Managed Automation, within limits you set.</p><span class="link">How they work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    </div>
+    <h2 class="h-l reveal">From your data to an approved action.</h2>
+    <ol class="flow6">
+      <li class="reveal"><span class="ic" data-i="hospital"></span><h3>Your systems</h3><p>EHR, practice management, billing and payer data. Your staff keep using them.</p></li>
+      <li class="reveal"><span class="ic" data-i="layers"></span><h3>One record per account</h3><p>Registration, coverage, notes, claim and remittance, read together.</p></li>
+      <li class="reveal"><span class="ic" data-i="search"></span><h3>Revenue Intelligence</h3><p>Denial patterns ranked by dollars, each with an owner.</p></li>
+      <li class="reveal"><span class="ic" data-i="users"></span><h3>AI teammates</h3><p>Six specialists prepare the work. Browser Agents handle the portals.</p></li>
+      <li class="reveal you"><span class="ic" data-i="usercheck"></span><h3>Your team approves</h3><p>Nothing is submitted without a person saying yes.</p></li>
+      <li class="reveal"><span class="ic" data-i="file"></span><h3>Decision record</h3><p>The rule, the evidence and the approver, saved every time.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -1186,11 +1281,11 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
       <p class="lede reveal r3">Each of these is measured against how your workflow performed before Healtheon.</p>
     </div>
     <div class="outcomes">
-      <div class="card reveal"><span class="ic" data-i="shield"></span><h3>Revenue protected</h3><p>Once a denial pattern is found, every claim after it is checked for the same problem before it goes out.</p></div>
-      <div class="card reveal r2"><span class="ic" data-i="undo"></span><h3>Revenue recovered</h3><p>Appeals arrive drafted, with the denial quoted, the policy cited and the chart evidence attached, and each one is tracked against its filing deadline.</p></div>
-      <div class="card reveal r3"><span class="ic" data-i="route"></span><h3>Denials prevented</h3><p>The fix goes to whoever owns it, whether that is patient access, coding or billing, instead of landing in the denials queue again.</p></div>
-      <div class="card reveal"><span class="ic" data-i="users"></span><h3>Staff on the judgment calls</h3><p>Your most experienced people spend their day on exceptions, payer escalations and patients, not on portal logins.</p></div>
-      <div class="card reveal r2"><span class="ic" data-i="eye"></span><h3>Visibility</h3><p>Dollars at risk, work in progress and every AI decision, in one view by payer, stage and team.</p></div>
+      <div class="card reveal"><span class="ic" data-i="shield"></span><h3>Revenue protected</h3><p>Once a denial pattern is found, every claim after it is checked for the same problem before it goes out.</p><p class="meas"><b>Measured by</b>Clean claim rate</p></div>
+      <div class="card reveal r2"><span class="ic" data-i="undo"></span><h3>Revenue recovered</h3><p>Appeals arrive drafted, with the denial quoted, the policy cited and the chart evidence attached, and each one is tracked against its filing deadline.</p><p class="meas"><b>Measured by</b>Appeal overturn rate and dollars recovered</p></div>
+      <div class="card reveal r3"><span class="ic" data-i="route"></span><h3>Denials prevented</h3><p>The fix goes to whoever owns it, whether that is patient access, coding or billing, instead of landing in the denials queue again.</p><p class="meas"><b>Measured by</b>Initial denial rate, by cause</p></div>
+      <div class="card reveal"><span class="ic" data-i="users"></span><h3>Staff on the judgment calls</h3><p>Your most experienced people spend their day on exceptions, payer escalations and patients, not on portal logins.</p><p class="meas"><b>Measured by</b>Staff hours spent in payer portals</p></div>
+      <div class="card reveal r2"><span class="ic" data-i="eye"></span><h3>Visibility</h3><p>Dollars at risk, work in progress and every AI decision, in one view by payer, stage and team.</p><p class="meas"><b>Measured by</b>Days in A/R, by payer and stage</p></div>
     </div>
   </div>
 </section>
@@ -1199,13 +1294,13 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   <div class="wrap agenda">
     <div>
       <h2 class="h-l reveal r2">See it on your own denials.</h2>
-      <p class="lede reveal r3" style="margin-top:20px">45 minutes on your denial data, your payers, your A/R. You'll see your top denial patterns by dollars, which ones a teammate could work, and what approval limits would look like for your team.</p>
-      <p class="reveal r3" style="margin-top:16px;color:var(--fg-2);font-size:15.5px">Bring a de-identified denial or remittance extract from the last 6 to 12 months, or just your top payers and denial reasons if you'd rather start without data.</p>
+      <p class="lede reveal r3" style="margin-top:20px">45 minutes on your payers and your denials. You'll see which patterns matter most, which ones a teammate could work, and what approval limits would look like for your team.</p>
+      <p class="reveal r3" style="margin-top:16px;color:var(--fg-2);font-size:15.5px">Bring a de-identified denial or remittance extract from the last 6 to 12 months, so we can rank your patterns by dollars. No data ready? Your top payers and denial reasons are enough to start.</p>
       <a href="#/contact/demo" class="btn btn-primary reveal r4" style="margin-top:28px">Book a demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
     <div class="tl reveal r2">
       <div class="tl-row"><span class="t">0 to 10 min</span><div><b>Your context</b><span>Payers, priorities and how denial work runs today</span><div class="tl-bar"><i style="--w:22%"></i></div></div></div>
-      <div class="tl-row"><span class="t">10 to 35 min</span><div><b>Your data</b><span>Top denial patterns by dollars and root cause</span><div class="tl-bar"><i style="--w:78%"></i></div></div></div>
+      <div class="tl-row"><span class="t">10 to 35 min</span><div><b>Your denials</b><span>Top patterns and root causes, in dollars if you bring data</span><div class="tl-bar"><i style="--w:78%"></i></div></div></div>
       <div class="tl-row"><span class="t">35 to 45 min</span><div><b>Next steps</b><span>Which teammates fit, and what approval limits would look like</span><div class="tl-bar"><i style="--w:100%"></i></div></div></div>
     </div>
   </div>
@@ -1997,7 +2092,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
       <div class="faq-item"><button class="faq-q" aria-expanded="false">What do browser agents need from our IT team?<span class="pm"></span></button><div class="faq-a"><div><p>Browser agents work in the payer portals and web apps your staff already use, so there is no interface to build. We agree access, credentials handling and limits with your IT and security team before anything runs.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Is Healtheon SOC 2 or HITRUST certified?<span class="pm"></span></button><div class="faq-a"><div><p>Not yet. We'll walk your security team through the architecture and complete your security questionnaire. <a href="#/aria" style="color:var(--blue);font-weight:600">See how the platform is built</a>.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">How is patient data protected?<span class="pm"></span></button><div class="faq-a"><div><p>PHI is stripped before any AI model call, access is limited to what each task needs, and every action is logged.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">What does a demo involve?<span class="pm"></span></button><div class="faq-a"><div><p>45 minutes on your denial data, your payers and your A/R. <a href="#/contact/demo" style="color:var(--blue);font-weight:600">Book a demo</a>.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What does a demo involve?<span class="pm"></span></button><div class="faq-a"><div><p>45 minutes on your payers and your denials, with a de-identified extract if you have one. <a href="#/contact/demo" style="color:var(--blue);font-weight:600">Book a demo</a>.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -2008,11 +2103,21 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Agentic AI coworkers for revenue cycle problems.</h1>
+      <h1>Agentic AI teammates for revenue cycle problems.</h1>
       <p class="lede">Denials, delays and leakage usually start as small, repetitive tasks that nobody had time to do properly. Healtheon gives those tasks to specialist AI Teammates and Browser Agents, and leaves every judgment call with your team.</p>
-      <div class="acts"><a href="#/contact/demo" class="btn btn-primary">Book a demo</a><a href="#/case-studies" class="btn btn-ghost">See the case studies</a></div>
+      <div class="acts"><a href="#/contact/demo" class="btn btn-primary">Book a demo</a><a href="#/case-studies" class="btn btn-ghost">See the scenarios</a></div>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+<section class="sec" id="audiences">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 class="h-l reveal r2">Built around your organization.</h2></div>
+      <p class="lede reveal r3">A 12-site health system and a six-physician practice lose revenue in different places. Choose yours.</p>
+    </div>
+    <div class="sol-tabs reveal" role="tablist" aria-label="Organization type" id="audTabs"></div>
+    <div id="audPanels"></div>
   </div>
 </section>
 <section class="sec">
@@ -2025,7 +2130,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
     <div style="margin-top:clamp(80px,10vw,128px)">
       <div class="sec-head">
         <div><h2 class="h-l reveal r2">One team across the whole cycle.</h2></div>
-        <p class="lede reveal r3">The teammates share one record for every account, so context moves with the work. Select a stage to see who handles it and where the work goes next.</p>
+        <p class="lede reveal r3">Select a stage to see who handles it and where the work goes next.</p>
       </div>
       <div class="stage-pick reveal" role="tablist" aria-label="Revenue cycle stage" id="stagePick"></div>
       <div class="stage-out reveal" id="stageOut" aria-live="polite"></div>
@@ -2105,16 +2210,11 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
     <div class="sec-head">
       <div><h2 class="h-l reveal r2">People stay in control.</h2></div>
     </div>
-    <div class="cards3">
-      <div class="card reveal"><span class="ic" data-i="cpu"></span><h3>AI handles repetitive work</h3><p>Checks, postings, scrubbing and follow-ups that follow clear rules.</p></div>
-      <div class="card reveal r2"><span class="ic" data-i="users"></span><h3>Your team handles judgment</h3><p>Exceptions, approvals, payer escalations and every sensitive patient conversation.</p></div>
-      <div class="card reveal r3"><span class="ic" data-i="eye"></span><h3>Leadership gets visibility</h3><p>What was done, by whom, why, and where work is waiting.</p></div>
-    </div>
     <div class="modes">
-      <div class="card reveal"><h3><small>Where everyone starts</small>Assist</h3><p>The teammate prepares the work and explains its reasoning. A person reviews and approves before anything happens.</p></div>
-      <div class="card reveal r2"><h3><small>Earned over time</small>Act</h3><p>For routine, rule-bound tasks such as status checks, eligibility lookups and remittance posting, the teammate finishes the work inside your limits. Claim, prior authorization and appeal submissions always wait for a person.</p></div>
+      <div class="card reveal"><h3><small>Where everyone starts</small>Assist Mode</h3><p>The teammate prepares the work and explains its reasoning. A person reviews and approves before anything happens.</p></div>
+      <div class="card reveal r2"><h3><small>Earned over time</small>Managed Automation</h3><p>For routine, rule-bound tasks such as status checks, eligibility lookups and remittance posting, the teammate finishes the work inside your limits. Claim, prior authorization and appeal submissions always wait for a person.</p></div>
     </div>
-    <p class="modes-note reveal" style="color:#93A5B8">You decide which workflows move from Assist to Act, and when.</p>
+    <p class="modes-note reveal" style="color:#93A5B8">You decide which workflows move from Assist Mode to Managed Automation, and when.</p>
     <div class="tbl-wrap reveal" style="margin-top:32px;background:rgba(255,255,255,.03);border-color:var(--line-dark)">
       <table class="tbl" aria-label="Example action record entries">
         <thead><tr><th>Time</th><th>Teammate</th><th>Action</th><th>Why</th><th>Outcome</th></tr></thead>
@@ -2129,33 +2229,13 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
     <p class="note" style="color:#93A5B8">Action record, illustrative.</p>
   </div>
 </section>
-<section class="sec" id="audiences">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 class="h-l reveal r2">Built around your organization.</h2></div>
-      <p class="lede reveal r3">A 12-site health system and a six-physician practice lose revenue in different places. Choose yours.</p>
-    </div>
-    <div class="sol-tabs reveal" role="tablist" aria-label="Organization type" id="audTabs"></div>
-    <div id="audPanels"></div>
-  </div>
-</section>
 <section class="sec" id="visibility" style="background:var(--bg-2)">
   <div class="wrap">
-    <div class="sec-head">
-      <div><h2 class="h-l reveal r2">See the whole revenue cycle.</h2></div>
-      <p class="lede reveal r3">One view of what the teammates have done, what is waiting for your team, and where work is slowing down, so a bottleneck gets fixed before it becomes a write-off.</p>
-    </div>
-    <h3 class="h-m reveal" style="font-size:26px">Built for sensitive health data</h3>
-    <p class="reveal" style="color:var(--fg-2);margin-top:8px">Security and compliance documentation is shared during evaluation.</p>
-    <div class="sec-cards">
-      <div class="card reveal"><span class="ic" data-i="key"></span><h3>Access by role</h3><p>People and teammates see only what their role requires.</p></div>
-      <div class="card reveal r2"><span class="ic" data-i="lock"></span><h3>Protected data</h3><p>Designed to keep patient information encrypted in transit and at rest.</p></div>
-      <div class="card reveal r3"><span class="ic" data-i="file"></span><h3>Complete audit trail</h3><p>Every human and AI action is recorded with its reason.</p></div>
-    </div>
-    <div style="margin-top:clamp(64px,8vw,104px)">
+    <div>
       <h2 class="h-m reveal">Where each teammate fits.</h2>
       <p class="reveal" style="color:var(--fg-2);margin-top:10px">The problems revenue cycle leaders raise most often, and the teammate who starts on each one.</p>
       <div class="tbl-wrap reveal" style="margin-top:24px"><table class="tbl" aria-label="Revenue cycle challenges mapped to Healtheon capabilities and outcomes"><thead><tr><th>Challenge</th><th>Healtheon capability</th><th>Outcome</th></tr></thead><tbody id="matrix"></tbody></table></div>
+      <p class="reveal" style="margin-top:24px"><a href="#/security" style="color:var(--blue);font-weight:600">How Healtheon protects patient data</a></p>
     </div>
   </div>
 </section>
@@ -2167,7 +2247,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
   <div class="wrap">
     <div>
       <h1>Start with the problem. Measure the fix.</h1>
-      <p class="lede">Each scenario follows one revenue cycle problem from start to finish: what it costs, what Healtheon's AI coworkers do about it, where your people stay in control, and how the result would be measured. These are illustrative scenarios, not customer results.</p>
+      <p class="lede">Each scenario follows one revenue cycle problem from start to finish: what it costs, what Healtheon's AI teammates do about it, where your people stay in control, and how the result would be measured. These are illustrative scenarios, not customer results.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2183,7 +2263,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
   <div class="wrap">
     <div>
       <h1>Founding partner program.</h1>
-      <p class="lede">We are building a cohort of healthcare providers, to help shape Healtheon's agentic AI on real revenue cycle work. Partners get early access, a direct line into the roadmap, and a named executive sponsor.</p>
+      <p class="lede">We are building a cohort of healthcare providers to help shape Healtheon's agentic AI on real revenue cycle work. Partners get early access, a direct line into the roadmap, and a named executive sponsor.</p>
       <div class="acts"><a href="#/contact/demo" class="btn btn-primary" data-topic="Founding partner program">Apply to be a founding partner</a></div>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2199,7 +2279,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
       <div class="card reveal"><h3>You get</h3><ul><li>Early access to Revenue Intelligence, AI teammates and browser agents</li><li>A named executive sponsor at Healtheon</li><li>Roadmap input through a quarterly review</li><li>Founding partner commercial terms</li></ul></div>
       <div class="card ink reveal r2"><h3>We ask</h3><ul><li>Access to de-identified or BAA-covered data for agreed workflows</li><li>A revenue cycle sponsor and a monthly working session</li><li>Agreement on how results are measured, before we start</li><li>Permission to publish results only with your written approval</li></ul></div>
     </div>
-    <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a href="#/contact/demo" class="btn btn-primary" data-topic="Founding partner program">Apply to be a founding partner</a><a href="#/contact" class="btn btn-ghost">Meet the team</a></div>
+    <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a href="#/contact/demo" class="btn btn-primary" data-topic="Founding partner program">Apply to be a founding partner</a><a href="#/contact" class="btn btn-ghost">About Healtheon</a></div>
   </div>
 </section>
 </div>
@@ -2223,14 +2303,11 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
       <span class="path-line"></span>
       <div class="reveal"><span class="n">01</span><h3>Start with one workflow</h3><p>We begin where repetitive work costs your team the most.</p></div>
       <div class="reveal r2"><span class="n">02</span><h3>Measure against your baseline</h3><p>Results are tracked against how the workflow performed before Healtheon.</p></div>
-      <div class="reveal r3"><span class="n">03</span><h3>Expand what works</h3><p>More workflows, and more routine work moved from Assist to Act, only as your team gains confidence.</p></div>
+      <div class="reveal r3"><span class="n">03</span><h3>Expand what works</h3><p>More workflows, and more routine work moved from Assist Mode to Managed Automation, only as your team gains confidence.</p></div>
     </div>
     <div style="margin-top:clamp(80px,10vw,128px)">
       <div class="about-hero" style="margin-top:0">
-        <div class="about-img par reveal"><img loading="lazy" src="assets/photo-5945799.webp" alt="A team working together at laptops in a shared office"></div>
-        <div class="reveal r2">
-          <h2 class="h-l">What we hold ourselves to.</h2>
-        </div>
+        <div class="about-img par photo-text top reveal"><img loading="lazy" src="assets/photo-5945799.webp" alt="A team working together at laptops in a shared office" style="object-position:50% 50%"><div class="pt-copy"><h2 class="h-l">What we hold ourselves to.</h2></div></div>
       </div>
       <div class="cards4" style="margin-top:16px">
         <div class="card reveal"><span class="ic" data-i="cpu"></span><h3>AI native</h3><p>Built around specialized AI teammates from the start, not automation added to an old system.</p></div>
@@ -2249,18 +2326,17 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
         <p class="reveal r3">See the AI teammates working on revenue cycle scenarios like yours, and talk through where they could make the biggest difference.</p>
         <ul class="reveal r4">
           <li><span class="n">01</span><span>We reply to find a time that works for your team.</span></li>
-          <li><span class="n">02</span><span>A short call to understand your workflows and systems.</span></li>
-          <li><span class="n">03</span><span>A tailored walkthrough of the teammates on your priorities.</span></li>
+          <li><span class="n">02</span><span>You bring a de-identified denial extract, or just your top payers and denial reasons.</span></li>
+          <li><span class="n">03</span><span>In 45 minutes, we go through your denial patterns and which teammate would start on them.</span></li>
         </ul>
-        <p class="reveal r4" style="margin-top:32px">Prefer email? <a href="mailto:contact@healtheon.ai" style="color:var(--blue);font-weight:600">contact@healtheon.ai</a></p>
       </div>
       <form class="form reveal r2" id="demoForm" novalidate>
         <div class="form-alert" id="formAlert" role="alert" aria-live="assertive">Please fix the highlighted fields.</div>
         <p class="form-topic" id="formTopic" hidden></p>
         <div class="form-grid">
-          <div class="f full"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
-          <div class="f full"><label for="co">Company name</label><input id="co" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
-          <div class="f full"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
+          <div class="f full"><label for="nm">Name <span class="req" aria-hidden="true">*</span></label><input id="nm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="co">Company name <span class="req" aria-hidden="true">*</span></label><input id="co" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="em">Email <span class="req" aria-hidden="true">*</span></label><input id="em" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
           <input type="hidden" id="tp" name="topic" value="A demo">
           <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
@@ -2270,14 +2346,14 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
         </div>
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
           <span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L19 8"/></svg></span>
-          <h3>Request received</h3>
+          <h3 id="okTitle">Request received</h3>
           <p id="okMsg">Thanks. We'll reply by email to find a time.</p>
-          <p class="note" id="reviewNote" hidden>Your email app has opened with your request addressed to contact@healtheon.ai. Press send there and we will reply to find a time.</p>
+          <p class="note" id="reviewNote" hidden>No email window? Write to <a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a> and we will reply there.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a href="#/ai-teammates" class="btn btn-primary btn-sm">Meet the AI teammates while you wait</a><button type="button" class="btn btn-ghost btn-sm" id="formReset">Send another request</button></div>
         </div>
       </form>
     </div>
-    <p class="media-credit">Video and photography: Ivan S (<a href="https://www.pexels.com/video/close-up-view-of-a-person-putting-down-his-stethoscope-while-using-a-laptop-5030431/" target="_blank" rel="noopener">video</a>, <a href="https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-8117476/" target="_blank" rel="noopener">photo</a>), <a href="https://www.pexels.com/photo/healthcare-professionals-in-hospital-corridor-31499386/" target="_blank" rel="noopener">Adarsh Mp</a>, <a href="https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-5945799/" target="_blank" rel="noopener">Theo Decker</a>, <a href="https://www.pexels.com/photo/photograph-of-a-paper-and-laptop-with-graphs-6248959/" target="_blank" rel="noopener">Kampus Production</a>, <a href="https://www.pexels.com/photo/a-patient-at-a-doctor-s-office-8460095/" target="_blank" rel="noopener">Los Muertos Crew</a></p>
+    <p class="media-credit">Photography: <a href="https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-8117476/" target="_blank" rel="noopener">Ivan S</a>, <a href="https://www.pexels.com/photo/healthcare-professionals-in-hospital-corridor-31499386/" target="_blank" rel="noopener">Adarsh Mp</a>, <a href="https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-5945799/" target="_blank" rel="noopener">Theo Decker</a>, <a href="https://www.pexels.com/photo/photograph-of-a-paper-and-laptop-with-graphs-6248959/" target="_blank" rel="noopener">Kampus Production</a>, <a href="https://www.pexels.com/photo/a-patient-at-a-doctor-s-office-8460095/" target="_blank" rel="noopener">Los Muertos Crew</a></p>
   </div>
 </section>
 </div>
@@ -2288,7 +2364,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
   <div class="wrap">
     <div>
       <h1>ARIA, the platform behind Healtheon.</h1>
-      <p class="lede">Healtheon's AI coworkers run on ARIA, an agentic AI platform built on one principle: AI suggests, rules decide, people approve, and everything is recorded.</p>
+      <p class="lede">Healtheon's AI teammates run on ARIA, an agentic AI platform built on one principle: AI suggests, rules decide, people approve, and everything is recorded.</p>
       <div class="acts"><a href="https://ariax.ai/" target="_blank" rel="noopener" class="btn btn-primary">Visit the Website</a><a href="#/solutions" class="btn btn-ghost">Back to our solution</a></div>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2323,8 +2399,8 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
   <div class="wrap">
     <div class="cards3">
       <a class="card hov reveal" href="#/blog-payer-rules-in-code"><span class="n">2 minute read</span><h3>Payer rules belong in code, not in a prompt</h3><p>Why every action a Healtheon teammate proposes is checked against a cited rule before your team sees it.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card hov reveal r2" href="#/blog-assist-mode-first"><span class="n">2 minute read</span><h3>Why every customer starts in Assist Mode</h3><p>Trust is earned in steps, and the steps are worth designing.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card hov reveal r3" href="#/blog-no-specialty-dropdowns"><span class="n">2 minute read</span><h3>We don't ask you to pick your specialty from a list</h3><p>A small product decision that changed how we set up every customer.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal r2" href="#/blog-assist-mode-first"><span class="n">2 minute read</span><h3>Why every deployment starts in Assist Mode</h3><p>Trust is earned in steps, and the steps are worth designing.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card hov reveal r3" href="#/blog-no-specialty-dropdowns"><span class="n">2 minute read</span><h3>We don't ask you to pick your specialty from a list</h3><p>A small product decision that shapes how we set up each organization.</p><span class="link">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -2362,7 +2438,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <section class="phero" data-nav="dark">
   <div class="wrap">
     <div>
-      <h1>Why every customer starts in Assist Mode</h1>
+      <h1>Why every deployment starts in Assist Mode</h1>
       <p class="lede">Trust is earned in steps, and the steps are worth designing.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2389,7 +2465,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
   <div class="wrap">
     <div>
       <h1>We don't ask you to pick your specialty from a list</h1>
-      <p class="lede">A small product decision that changed how we set up every customer.</p>
+      <p class="lede">A small product decision that shapes how we set up each organization.</p>
     </div>
     <div class="phero-art" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
@@ -2572,18 +2648,16 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 </div>
 
 <div class="page" data-page="cookies"><section class="sec" style="padding-top:clamp(140px,16vw,200px)"><div class="wrap legal"><h1 class="h-l">Cookie policy</h1>
-<p>Last updated: November 30, 2026.</p>
+<p>Last updated: December 22, 2026.</p>
 <p>This policy explains how the Healtheon.ai website uses cookies and similar browser storage, and how you can control them.</p>
-<p><button class="btn btn-ghost btn-sm" data-cookie-settings>Open cookie settings</button></p>
+<p><button class="btn btn-ghost btn-sm" data-cookie-settings hidden>Open cookie settings</button></p>
 <h2>What we use</h2>
-<p><b>Strictly necessary.</b> The site saves your cookie choices in your browser's local storage, under the name hx-consent, so it does not ask again. This is always on because the site needs it to respect your choice. It stays until you clear your browser storage.</p>
-<p><b>Preferences.</b> If you allow them, the site may remember settings such as the page you were on and form progress, in your browser only.</p>
-<p><b>Analytics.</b> We do not currently run analytics on this site. If we add analytics, it will only run if you allow it here, and we will list the provider in this policy.</p>
-<p><b>Marketing.</b> We do not currently use marketing or advertising cookies. If we add them, for example to measure LinkedIn campaigns, they will only run if you allow them, and we will list them in this policy.</p>
+<p>This site does not set cookies. It does not run analytics, marketing or advertising trackers, so there is nothing for you to accept or reject.</p>
+<p>If we add analytics or marketing cookies later, they will only run if you allow them, and we will list each provider in this policy.</p>
 <h2>Other providers</h2>
 <p>The site loads fonts from Google Fonts. Google receives standard technical information, such as your IP address, when your browser requests the font files. Google Fonts does not set cookies.</p>
 <h2>Your choices</h2>
-<p>You can change your choices at any time with Cookie settings in the footer, or by clearing your browser storage. Your browser settings can also block cookies and storage, although parts of the site may then not remember your choices.</p>
+<p>You can clear or block browser storage in your browser settings at any time. The site works without it.</p>
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a>. See also our <a href="#/privacy">Privacy policy</a>.</p>
 </div></section></div>
@@ -2592,7 +2666,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <p>This policy explains what personal information Healtheon AI ("Healtheon", "we", "us") collects through this website, how we use it, and the choices you have. It covers this website only, not the Healtheon product, which is governed by each customer's agreement with us.</p>
 <h2>What we collect</h2>
 <p><b>Information you give us.</b> When you request a demo or a case study, we ask for your name, company name and email. Please do not include patient information in any form.</p>
-<p><b>Information stored in your browser.</b> The site stores your cookie choices in your browser's local storage so it does not ask again. If you allow preference cookies, it may also remember settings such as the page you were on. We do not currently run analytics or advertising trackers on this site; if we add them, they will only run with your consent.</p>
+<p><b>Cookies and tracking.</b> This site does not set cookies or run analytics or advertising trackers. If we add them, they will only run with your consent.</p>
 <p><b>Information from our providers.</b> The site is hosted on GitHub Pages and loads fonts from Google Fonts. These providers receive standard technical data, such as your IP address and browser type, when your browser requests files from them.</p>
 <h2>How we use it</h2>
 <p>We use the information you give us to respond to your request, arrange and run a demo, and send the case study you asked for. We do not sell your personal information.</p>
@@ -2601,7 +2675,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <h2>Retention</h2>
 <p>We keep demo and case study requests for as long as needed to respond and follow up, and then delete them, unless you become a customer or ask us to keep in touch.</p>
 <h2>Your choices and rights</h2>
-<p>You can change your cookie choices at any time from Cookie settings in the footer. You can unsubscribe from updates using the link in any email. Depending on where you live, you may have the right to access, correct or delete your personal information, or to object to how we use it. To make a request, email <a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a>.</p>
+<p>You can unsubscribe from updates using the link in any email. Depending on where you live, you may have the right to access, correct or delete your personal information, or to object to how we use it. To make a request, email <a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a>.</p>
 <h2>California residents</h2>
 <p>If you live in California, the California Consumer Privacy Act, as amended by the California Privacy Rights Act (CCPA/CPRA), gives you the right to know what personal information we collect and how we use it, to access it, to correct it, to delete it, and to limit the use of sensitive personal information. You also have the right not to be treated differently for using these rights.</p>
 <p>In the past 12 months we collected identifiers (name, work email), professional information (organization, job title, organization type and size) and the content of messages you sent us, from you directly, for the purposes described above. We do not sell or share personal information for cross-context behavioral advertising, and we do not knowingly collect information from anyone under 16. To make a request, email <a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a> with the subject "California privacy request". We will verify your request by confirming your email address, and you may use an authorized agent.</p>
@@ -2616,7 +2690,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
 <p>Last updated: November 30, 2026.</p>
 <p>These terms apply to your use of this website. By using it, you agree to them. Use of the Healtheon product is governed by a separate agreement.</p>
 <h2>Information on this site</h2>
-<p>The content on this site is general information about Healtheon and its approach to revenue cycle work. Case studies and product demonstrations use illustrative scenarios and synthetic data. Nothing on this site is medical, legal, billing, coding or financial advice, and results described here are not a guarantee of results for your organization.</p>
+<p>The content on this site is general information about Healtheon and its approach to revenue cycle work. Scenarios and product demonstrations use illustrative scenarios and synthetic data. Nothing on this site is medical, legal, billing, coding or financial advice, and results described here are not a guarantee of results for your organization.</p>
 <h2>Acceptable use</h2>
 <p>Do not use this site to break the law, to send patient or other sensitive information through its forms, to try to gain unauthorized access to any system, or to interfere with how the site works.</p>
 <h2>Intellectual property</h2>
@@ -2666,7 +2740,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
         </div>
       </div>
       <div class="foot-col"><p class="foot-h">Platform</p><a href="#/revenue-intelligence">Revenue Intelligence</a><a href="#/ai-teammates">AI Teammates</a><a href="#/browser-agents">Browser Agents</a><a href="#/trust">Trust and control</a><a href="#/aria">Platform (ARIA)</a></div>
-      <div class="foot-col"><p class="foot-h">Solutions</p><a href="#/solutions">Our solution</a><a href="#/solutions/audiences">Who we serve</a><a href="#/case-studies">Case studies</a><a href="#/founding-partners">Founding partners</a></div>
+      <div class="foot-col"><p class="foot-h">Solutions</p><a href="#/solutions">Our solution</a><a href="#/solutions/audiences">Who we serve</a><a href="#/case-studies">Scenarios</a><a href="#/founding-partners">Founding partners</a></div>
       <div class="foot-col"><p class="foot-h">Resources</p><a href="#/blog">Blog</a><a href="#/articles">Articles</a><a href="#/security">Security</a></div>
       <div class="foot-col"><p class="foot-h">Company</p><a href="#/contact">About</a><a href="#/contact/demo">Contact</a><a href="#/contact/demo">Book a demo</a></div>
       <div class="foot-col"><p class="foot-h">Get in touch</p><a href="mailto:contact@healtheon.ai">contact@healtheon.ai</a><a href="https://www.linkedin.com/company/healtheonai/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/healtheonai" target="_blank" rel="noopener">X (Formerly Twitter)</a></div>
@@ -2675,7 +2749,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
     <p class="foot-tag"><span>Agentic AI. Built on trust.</span></p>
     <div class="foot-bot">
       <span>© <span id="yr">2026</span> Healtheon. All rights reserved.</span>
-      <nav aria-label="Legal"><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms</a><a href="#/cookies">Cookie policy</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
+      <nav aria-label="Legal"><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms</a><a href="#/cookies">Cookie policy</a><a href="#" data-cookie-settings hidden>Cookie settings</a></nav>
     </div>
   </div>
 </footer>
@@ -2709,9 +2783,9 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
         <h2 id="gateTitle" style="margin-top:10px">Get the full case study</h2>
         <p class="sub" id="gateCase">Enter your details and we'll email you the full case study as a PDF.</p>
         <div class="form-grid">
-          <div class="f full"><label for="gnm">Name</label><input id="gnm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
-          <div class="f full"><label for="gco">Company name</label><input id="gco" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
-          <div class="f full"><label for="gem">Email</label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
+          <div class="f full"><label for="gnm">Name <span class="req" aria-hidden="true">*</span></label><input id="gnm" name="name" autocomplete="name" required><span class="em">Enter your name.</span></div>
+          <div class="f full"><label for="gco">Company name <span class="req" aria-hidden="true">*</span></label><input id="gco" name="company" autocomplete="organization" required><span class="em">Enter your company name.</span></div>
+          <div class="f full"><label for="gem">Email <span class="req" aria-hidden="true">*</span></label><input id="gem" name="email" type="email" autocomplete="email" required><span class="em">Enter a valid email, like name@organization.org.</span></div>
           <div class="hp" aria-hidden="true"><label for="gweb">Website</label><input id="gweb" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
         <button type="submit" class="btn btn-primary" style="margin-top:22px;width:100%;justify-content:center"><span>Email me the case study</span></button>
@@ -2719,7 +2793,7 @@ new ResizeObserver(post).observe(document.body);addEventListener(&#x27;load&#x27
       </div>
       <div data-step="done" hidden>
         <span class="ck" style="width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--ink);margin-bottom:20px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L19 8"/></svg></span>
-        <h2>Check your inbox</h2>
+        <h2 id="gateHead">Check your inbox</h2>
         <p class="sub" id="gateDone"></p>
         <p class="note" id="gateNote" hidden style="padding:10px 12px;border-radius:10px;background:var(--blue-soft);color:var(--fg)">Your email app has opened with your request addressed to contact@healtheon.ai. Press send there and we will email you the case study.</p>
         <button type="button" class="btn btn-primary btn-sm" data-close style="margin-top:16px">Done</button>
@@ -2733,6 +2807,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 (() => {
   /* ================= CONFIG ================= */
   const CONFIG = {
+    GA_ID: "",                  // Google Analytics 4 ID (G-XXXXXXX). While empty: no analytics, no cookie banner.
     FORM_ENDPOINT: "",          // demo requests: JSON POST
     CASE_STUDY_ENDPOINT: "",    // case study PDF requests: JSON POST
     ARIA_URL: "https://ariax.ai/",
@@ -2851,37 +2926,37 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     { g: "mid", title: "Missed and unsupported charges", impact: "Services delivered but never charged reduce revenue, and the gap is rarely found afterwards.", fix: "Cody checks every charge against the documentation before the claim is built.", tms: ["cody"] },
     { g: "mid", title: "Medical necessity that isn't documented", impact: "Care that was clinically right is still denied when the note doesn't show why it was needed. The fix after the fact is a slow appeal.", fix: "Cody checks documentation against payer coverage criteria before billing, and Ari attaches the right clinical evidence to authorization requests.", tms: ["cody", "ari"] },
     { g: "mid", title: "Claim edits and rejections", impact: "Payer-specific rules change constantly, and small errors send claims back weeks later.", src: "68% of providers say submitting clean claims got harder over the past year: Experian Health, State of Claims 2025", fix: "Clara validates each claim against payer and compliance rules before submission.", tms: ["clara"] },
-    { g: "back", title: "Rising denials", impact: "Denials pile up in work queues, and appeal windows close before they are worked.", src: "41% of providers say at least 10% of their claims are denied: Experian Health, State of Claims 2025", fix: "Victor finds the root cause, drafts the appeal with evidence, and feeds the pattern back upstream.", tms: ["clara", "victor"] },
+    { g: "back", title: "Rising denials", impact: "Denials pile up in work queues, and appeal windows close before they are worked.", src: "40% of providers say at least 10% of their claims are denied: Experian Health, State of Claims 2026", fix: "Victor finds the root cause, drafts the appeal with evidence, and feeds the pattern back upstream.", tms: ["clara", "victor"] },
     { g: "back", title: "Hidden underpayments", impact: "When remittances arrive in volume, payments below the contracted amount are easy to miss.", fix: "Remy matches every payment line to the expected amount and flags variances for finance.", tms: ["remy"] },
     { g: "back", title: "High-value claims stuck in limbo", impact: "A small number of large or complicated accounts, such as high-dollar inpatient stays, can hold a big share of outstanding revenue for months.", fix: "Victor puts the highest-value accounts first, gathers the full history, and routes them to your most experienced specialists early.", tms: ["victor"] },
     { g: "back", title: "Aging A/R and pending claims", impact: "Unpaid claims age unnoticed until they pass timely filing and can no longer be collected.", fix: "Clara prioritizes follow-up by value and filing risk, and browser agents check claim status in payer portals.", tms: ["clara"] },
     { g: "across", title: "Cost to collect that keeps rising", impact: "Every manual check, rework and portal login adds labor to each dollar collected, and adding staff raises the cost further.", fix: "The AI teammates take on the repetitive volume across every stage, so your cost per dollar collected can fall while your team focuses on exceptions.", tms: ["eva", "clara", "remy"] }
   ];
   const CASES = [
-    { id: "pa-knee", g: "front", icon: "badge", tag: "Prior authorization", title: "A total knee replacement, submitted complete the first time", problem: "Every joint replacement needs prior authorization, with different criteria and a different portal for each payer. Ari matches the record to every criterion before the request goes to your team for approval.", steps: ["eva", "ari", "browser", "clara"] },
+    { id: "pa-knee", cost: "Staff time on each payer's criteria and portal, and a surgery date at risk if the request comes back.", human: "Your team approves the request before it is submitted.", measure: "Approvals on first submission, and days from order to decision.", g: "front", icon: "badge", tag: "Prior authorization", title: "A total knee replacement, submitted complete the first time", problem: "Every joint replacement needs prior authorization, with different criteria and a different portal for each payer. Ari matches the record to every criterion before the request goes to your team for approval.", steps: ["eva", "ari", "browser", "clara"] },
     { id: "pa-shoulder", g: "front", icon: "badge", tag: "Prior authorization", title: "A missing record, found before the payer asks", problem: "A shoulder surgery request is missing outside therapy notes. Ari catches the gap before submission, so the request goes in complete and the surgery date holds.", steps: ["eva", "ari", "browser", "clara"] },
     { id: "eligibility", g: "front", icon: "usercheck", tag: "Eligibility verification", title: "A coverage change, caught before the visit", problem: "A patient's employer changed insurers and nobody told the clinic. Eva finds the new plan and confirms benefits days before the visit.", steps: ["eva", "browser", "clara", "remy"] },
     { id: "claims-outpatient", g: "mid", icon: "filecheck", tag: "Claims management", title: "An outpatient surgery claim, right the first time", problem: "A bundled code and a missing authorization number would send this claim back. Clara catches both before it leaves, and your billing team approves the corrected claim.", steps: ["cody", "clara", "remy"] },
     { id: "claims-inpatient", g: "back", icon: "filecheck", tag: "Claims management", title: "A pended inpatient claim, answered in a day", problem: "A payer pends a high-value inpatient claim for records without telling anyone. Clara spots the request, and a browser agent uploads the records the next day.", steps: ["clara", "browser", "remy"] },
-    { id: "denials-mri", g: "back", icon: "scale", tag: "Denials and appeals", title: "A denied MRI, appealed with the evidence attached", problem: "An MRI is denied as not medically necessary. Victor matches each policy criterion to the record, drafts the appeal for approval, and sends the root cause upstream to Cody.", steps: ["remy", "victor", "browser", "clara"] },
+    { id: "denials-mri", cost: "Payment for the scan, plus the hours it takes to gather records and write an appeal.", human: "A denial specialist edits and approves the appeal before it goes out.", measure: "Appeal turnaround, overturn rate, and repeat denials for the same reason.", g: "back", icon: "scale", tag: "Denials and appeals", title: "A denied MRI, appealed with the evidence attached", problem: "An MRI is denied as not medically necessary. Victor matches each policy criterion to the record, drafts the appeal for approval, and sends the root cause upstream to Cody.", steps: ["remy", "victor", "browser", "clara"] },
     { id: "denials-auth", g: "back", icon: "scale", tag: "Denials and appeals", title: "Approved for one surgery, billed for the one performed", problem: "A knee surgery changes in the operating room, and the claim is denied as unauthorized. Victor resolves it with an authorization update instead of a full appeal.", steps: ["remy", "victor", "ari", "browser", "clara"] },
-    { id: "ar-missing-claim", g: "back", icon: "coins", tag: "A/R and pending claims", title: "A missing claim, found before the deadline", problem: "A claim sits silent for 45 days because the payer never received it. Clara proves it was filed on time and resubmits it weeks before the filing deadline.", steps: ["clara", "browser", "remy"] },
+    { id: "ar-missing-claim", cost: "The whole claim, if the filing deadline passes before anyone notices.", human: "Your billing team approves the resubmission.", measure: "Claims with no payer response, and write-offs for timely filing.", g: "back", icon: "coins", tag: "A/R and pending claims", title: "A missing claim, found before the deadline", problem: "A claim sits silent for 45 days because the payer never received it. Clara proves it was filed on time and resubmits it weeks before the filing deadline.", steps: ["clara", "browser", "remy"] },
     { id: "secondary-insurance", g: "back", icon: "receipt", tag: "Billing", title: "A bill held back and sent to the right payer", problem: "A Medicare claim never crosses over to the patient's supplement plan. Remy holds the patient statement and Clara bills the supplement instead.", steps: ["remy", "clara"] }
   ];
   const AUD = [
-    { id: "hospitals", tab: "Hospitals and health systems", img: "assets/photo-31499386.webp", alt: "Two clinicians talking in a quiet hospital corridor",
+    { id: "hospitals", tab: "Hospitals and health systems", img: "assets/photo-31499386.webp", pos: "50% 52%", alt: "Two clinicians talking in a quiet hospital corridor",
       title: "The same standard of work at every site.", lead: "Many facilities, many payers, and more encounters every year than staffing can keep up with. Healtheon applies the same checks at every location and gives leaders one view across all of them.",
       pains: ["Volume that grows faster than the team", "Different workflows at each facility", "Revenue leakage spread across disconnected systems", "Heavy workload on experienced staff", "No single view of performance across sites"],
       helps: [[["eva","ari"], "Consistent eligibility and authorization checks at every site, before care begins."], [["cody"], "Coding held to one standard, so every charge matches the documentation."], [["clara","victor"], "Claims and denials worked the same way everywhere, with patterns shared across facilities."], ["eye", "One view of work, exceptions and bottlenecks by site, payer and stage."]] },
-    { id: "groups", tab: "Physician groups", img: "assets/photo-8460095.webp", alt: "A physician meeting a patient in a bright clinic office",
+    { id: "groups", tab: "Physician groups", img: "assets/photo-8460095.webp", pos: "50% 88%", alt: "A physician meeting a patient in a bright clinic office",
       title: "Less administrative load on a lean team.", lead: "Front-desk and billing staff cover many roles at once. Healtheon takes on the repetitive work so they can spend their time with patients and on the claims that need attention.",
       pains: ["Hours spent on eligibility checks and payer portals", "Authorizations chased by phone", "Claims returned for avoidable errors", "Denials nobody has time to work", "Pending claims that age unnoticed"],
       helps: [[["eva"], "Coverage and benefits verified ahead of every visit."], [["ari"], "Prior authorizations prepared, approved by your team, submitted and tracked to a decision."], [["clara","victor"], "Clean claims submitted, and denials sorted with appeals drafted for approval."], [["clara"], "Pending claims followed up before they age."]] },
-    { id: "rcm", tab: "RCM teams", img: "assets/photo-8117476.webp", alt: "A small team reviewing documents together around a table",
+    { id: "rcm", tab: "RCM teams", img: "assets/photo-8117476.webp", pos: "50% 48%", alt: "A small team reviewing documents together around a table",
       title: "Clear queues and fewer repeat problems.", lead: "Your specialists do their best work on the hard cases. Healtheon handles the routine volume and sends the rest to the right person with the evidence already attached.",
       pains: ["Manual work queues that never empty", "Denial backlogs and missed appeal windows", "High-volume payment posting", "Exceptions that arrive without context", "No clear view of where work is stuck"],
       helps: [["inbox", "Routine items completed by teammates; exceptions routed with a reason and evidence."], [["victor"], "Denials prioritized by cause and value, with root causes fed back upstream."], [["remy"], "Remittances reconciled line by line, with discrepancies flagged for review."], [["clara"], "Pending claims prioritized by value and timely-filing risk."]] },
-    { id: "leaders", tab: "CFO and leadership", img: "assets/photo-6248959.webp", alt: "Hands on a laptop showing financial charts",
+    { id: "leaders", tab: "CFO and leadership", img: "assets/photo-6248959.webp", pos: "50% 50%", alt: "Hands on a laptop showing financial charts",
       title: "Visibility you can act on.", lead: "You need to know where revenue is moving, where it is stuck, and what it costs to collect. Healtheon gives you that view, and a practical path to lower administrative cost.",
       pains: ["Limited visibility into where revenue is stuck", "Cost to collect that rises with volume", "Leakage discovered months after the fact", "Performance that is hard to compare across teams and payers"],
       helps: [["eye", "One view across the cycle: activity, exceptions, denials, payments and A/R."], ["users", "A path to a lower cost to collect, as routine work across every stage moves to AI teammates."], ["shield", "Issues flagged at the stage where they start, before they become write-offs."], ["gauge", "Performance by stage, payer and team, measured against your own baseline."]] }
@@ -2899,22 +2974,22 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     ["Aging A/R", "clara", "Follow-up ranked by value and filing risk"]
   ];
   const ROUTES = {
-    "home": { title: "Healtheon.ai | Revenue Intelligence and AI teammates for hospital revenue cycle", desc: "Healtheon finds the patterns behind your denials and puts AI teammates and browser agents to work on them, within limits your team sets and approves.", cta: "See where your revenue is stuck, and which teammate would start on it.", btn: "Book a demo" },
-    "case-studies": { title: "Revenue cycle case studies | Healtheon.ai", desc: "How Healtheon approaches prior authorization backlogs, front-end denials, coding and charge capture, rising denials, underpayments and aging A/R.", cta: "Pick the scenario closest to yours. We'll walk it through on your data.", btn: "Talk to Healtheon", nav: "solutions" },
+    "home": { title: "Healtheon.ai | Revenue Intelligence and AI teammates for hospital revenue cycle", desc: "Healtheon finds the patterns behind your denials and puts AI teammates and browser agents to work on them, within limits your team sets and approves.", noCta: true },
+    "case-studies": { title: "Revenue cycle scenarios | Healtheon.ai", desc: "How Healtheon approaches prior authorization backlogs, front-end denials, coding and charge capture, rising denials, underpayments and aging A/R.", cta: "Pick the scenario closest to yours. We'll walk it through on your data.", btn: "Talk to Healtheon", nav: "solutions" },
     "revenue-intelligence": { title: "Revenue Intelligence: denial root causes by payer, code and department | Healtheon.ai", desc: "Healtheon groups every denial by payer, reason code, procedure code and department and puts a dollar figure on each root cause.", cta: "See your own denial patterns in 45 minutes.", btn: "Book a demo", nav: "platform" },
     "browser-agents": { title: "Browser Agents for payer portals and web apps | Healtheon.ai", desc: "Browser agents that work inside payer portals and web apps in Assist Mode or Managed Automation, with your team approving every submission.", cta: "Watch a browser agent work on your payers' portals.", btn: "Book a demo", nav: "platform" },
     "trust": { title: "Trust and control: how Healtheon keeps AI accountable | Healtheon.ai", desc: "A decision record for every action, limits your team sets, and approval before anything is submitted.", cta: "Walk your security team through how it works.", btn: "Book a demo", nav: "trust" },
     "founding-partners": { title: "Founding health system partner program | Healtheon.ai", desc: "Early access, roadmap input and a named executive sponsor for a small group of founding hospital partners.", cta: "Shape Healtheon on your own denials and payers.", btn: "Apply to be a founding partner", nav: "solutions" },
-    "solutions": { title: "Our solution: agentic AI coworkers for revenue cycle management | Healtheon.ai", desc: "AI Teammates and Browser Agents that take on eligibility, prior authorization, coding, claims, payments, denials and A/R work, with people in control.", cta: "Tell us where revenue slips first. We'll show you which teammate starts there.", btn: "Talk to Healtheon", nav: "solutions" },
+    "solutions": { title: "Our solution: agentic AI teammates for revenue cycle management | Healtheon.ai", desc: "AI Teammates and Browser Agents that take on eligibility, prior authorization, coding, claims, payments, denials and A/R work, with people in control.", cta: "Tell us where revenue slips first. We'll show you which teammate starts there.", btn: "Talk to Healtheon", nav: "solutions" },
     "ai-teammates": { title: "AI teammates for revenue cycle management | Healtheon.ai", desc: "Meet Healtheon's six AI teammates for eligibility, prior authorization, coding, claims, payment reconciliation, and denials and appeals.", cta: "Six teammates, one case, 45 minutes. Book the walkthrough.", btn: "See Healtheon in action", hide2: true, nav: "platform" },
     "contact": { title: "About Healtheon and book a demo | Healtheon.ai", desc: "Learn about Healtheon's approach to agentic AI in healthcare revenue cycle management, and request a demo.", noCta: true, nav: "contact" },
-    "aria": { title: "ARIA, the platform behind Healtheon | Healtheon.ai", desc: "Healtheon's AI coworkers run on ARIA: AI suggests, rules decide, people approve, and everything is recorded.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "platform" },
+    "aria": { title: "ARIA, the platform behind Healtheon | Healtheon.ai", desc: "Healtheon's AI teammates run on ARIA: AI suggests, rules decide, people approve, and everything is recorded.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "platform" },
     "blog": { title: "Blog: notes from the team | Healtheon.ai", desc: "Short pieces on how Healtheon's AI teammates are built and why: rules you can check, responsibility earned in steps, and setup that fits how your revenue cycle really runs.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "articles": { title: "Articles for revenue cycle leaders | Healtheon.ai", desc: "Longer reads for the people who run revenue cycle operations and have to sign off on what an AI system does.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "security": { title: "Security and governance | Healtheon.ai", desc: "Where Healtheon keeps your data, how patient information is handled, how every action is recorded, and the hosting options for your deployment.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "blog-payer-rules-in-code": { title: "Payer rules belong in code, not in a prompt | Healtheon.ai", desc: "Why every action a Healtheon teammate proposes is checked against a cited rule before your team sees it.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-assist-mode-first": { title: "Why every customer starts in Assist Mode | Healtheon.ai", desc: "Trust is earned in steps, and the steps are worth designing.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
-    "blog-no-specialty-dropdowns": { title: "We don't ask you to pick your specialty from a list | Healtheon.ai", desc: "A small product decision that changed how we set up every customer.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-assist-mode-first": { title: "Why every deployment starts in Assist Mode | Healtheon.ai", desc: "Trust is earned in steps, and the steps are worth designing.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
+    "blog-no-specialty-dropdowns": { title: "We don't ask you to pick your specialty from a list | Healtheon.ai", desc: "A small product decision that shapes how we set up each organization.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "article-neuro-symbolic-ai-rcm": { title: "Neuro-symbolic AI, explained for revenue cycle leaders | Healtheon.ai", desc: "What the term means, and why it matters when a payer or auditor asks how a decision was made.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "article-denial-specialists": { title: "Learning why your best denial specialists decide the way they do | Healtheon.ai", desc: "Process mining and inverse reinforcement learning, in plain terms.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
     "article-data-stays-in-your-ehr": { title: "Your patient data stays where it already lives | Healtheon.ai", desc: "How Healtheon reads your EHR, practice management and billing systems without copying them.", cta: "Find the pattern. Put a teammate on it.", btn: "Book a demo", nav: "resources" },
@@ -2985,22 +3060,26 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   showProb('front');
 
   // Cases
-  $('#cases').innerHTML = GROUPS.filter(g => g[0] !== 'across').map(g => {
-    const cs = CASES.filter(c => c.g === g[0]); if (!cs.length) return '';
-    return `<div class="case-group"><h3 class="gh">${g[1]} <small>${cs.length} ${cs.length === 1 ? 'scenario' : 'scenarios'}</small></h3><div class="cards3">${cs.map(c => `<article class="case reveal"><div class="case-top"><span class="ic">${icon(c.icon, 20)}</span><span class="pill">${c.tag}</span></div><span class="ill">Illustrative scenario</span><h4>${c.title}</h4><p>${c.problem}</p><div class="flow-chips">${c.steps.map(who).join('<span class="sep">→</span>')}</div><a class="get" href="#/contact/demo" data-topic="A demo">Talk through this scenario ${arrow}</a></article>`).join('')}</div></div>`;
-  }).join('');
+  const talk = c => `<a class="get" href="#/contact/demo" data-case-title="${c.title}">Talk through this scenario ${arrow}</a>`;
+  $('#cases').innerHTML = `<div class="feat">${CASES.filter(c => c.cost).map(c => `<article class="case fcase reveal"><div><div class="case-top"><span class="ic">${icon(c.icon, 20)}</span><span class="pill">${c.tag}</span></div><h2>${c.title}</h2><p>${c.problem}</p><div class="flow-chips">${c.steps.map(who).join('<span class="sep">→</span>')}</div></div><dl><div><dt>What it costs you</dt><dd>${c.cost}</dd></div><div><dt>Where your people decide</dt><dd>${c.human}</dd></div><div><dt>How the result is measured</dt><dd>${c.measure}</dd></div></dl>${talk(c)}</article>`).join('')}</div>
+    <h2 class="h-m reveal" style="margin-top:clamp(64px,8vw,104px)">More scenarios</h2><div class="more">${CASES.filter(c => !c.cost).map(c => `<article class="reveal"><span class="pill">${c.tag}</span><div><h3>${c.title}</h3><p>${c.problem}</p></div>${talk(c)}</article>`).join('')}</div>`;
+
+  $$('#cases .get').forEach(a => { const t = 'Scenario: ' + a.dataset.caseTitle; a.dataset.topic = t; if (CONFIG.BASE) a.href = CONFIG.BASE + 'contact?topic=' + encodeURIComponent(t) + '#demo'; });
 
   // Audiences
   const audTabs = $('#audTabs'), audPanels = $('#audPanels');
   audTabs.innerHTML = AUD.map((a, i) => `<button class="sol-tab" role="tab" aria-selected="${!i}" aria-controls="ap${i}" id="at${i}" tabindex="${i ? -1 : 0}">${a.tab}</button>`).join('');
   audPanels.innerHTML = AUD.map((a, i) => `<div class="sol-panel${i ? '' : ' on'}" role="tabpanel" id="ap${i}" aria-labelledby="at${i}"${i ? ' hidden' : ''}>
-      <div class="sol-img"><img loading="lazy" src="${a.img}" alt="${a.alt}"><div class="cap">${a.pains.slice(0, 2).map(p => `<span>${p}</span>`).join('')}</div></div>
-      <div class="sol-body"><h3>${a.title}</h3><p>${a.lead}</p>
+      <div class="sol-img photo-text"><img loading="lazy" src="${a.img}" alt="${a.alt}" style="object-position:${a.pos}"><div class="pt-copy"><h3>${a.title}</h3><p>${a.lead}</p></div></div>
+      <div class="sol-body aud-body">
         <ul class="pains">${a.pains.map(p => `<li><svg class="ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5 L21 12 L9.5 12 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 12 L21 12 L4 20.5 Z" fill="currentColor"/></svg><span>${p}</span></li>`).join('')}</ul>
         <ul class="aud-helps">${a.helps.map(h => `<li>${Array.isArray(h[0]) ? `<span class="avs">${h[0].map(id => avSpan(id)).join('')}</span>` : `<span class="gi">${icon(h[0], 16)}</span>`}<span>${h[1]}</span></li>`).join('')}</ul>
         <a href="#/contact/demo" class="btn btn-primary" style="margin-top:28px">Book a demo ${arrow}</a></div></div>`).join('');
   const audT = $$('.sol-tab', audTabs), audP = $$('.sol-panel', audPanels);
   const showAud = (i, f) => { audT.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; }); audP.forEach((p, j) => { p.classList.toggle('on', j === i); p.hidden = j !== i; }); if (f) audT[i].focus(); };
+  // Links such as solutions#groups open that tab
+  const audFromHash = () => { const i = AUD.findIndex(a => location.hash === '#' + a.id); if (i < 0 || !audT.length) return; showAud(i); requestAnimationFrame(() => $('#audiences').scrollIntoView()); };
+  audFromHash(); addEventListener('hashchange', audFromHash);
   audT.forEach((t, i) => { t.addEventListener('click', () => showAud(i)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); showAud((i + 1) % audT.length, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); showAud((i - 1 + audT.length) % audT.length, true); } }); });
 
   // Matrix
@@ -3191,47 +3270,6 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   /* ================= FAQ ================= */
   $$('.faq-item').forEach(it => { const q = $('.faq-q', it); q.addEventListener('click', () => { const o = !it.classList.contains('open'); it.classList.toggle('open', o); q.setAttribute('aria-expanded', o); }); });
 
-  /* ================= ARCHITECTURE (home) ================= */
-  const arch = $('#architecture'), stack = $('#stack');
-  const layers = $$('.layer', stack), steps = $$('.arch-step'), labels = $$('.arch-label');
-  const N = layers.length; let archActive = -1, archP = 0;
-  const layerZ = (i, p) => { const m = innerWidth <= 900; return (i - (N - 1) / 2) * (m ? 40 + p * 12 : 84 + p * 30); };
-  const archBar = $('#archBar');
-  const setArch = p => {
-    archP = p; if (archBar) archBar.style.transform = `scaleX(${Math.max(0, Math.min(1, p))})`; const idx = Math.min(N - 1, Math.floor(p * N * 0.999));
-    layers.forEach((l, i) => { l.style.transform = `translateZ(${layerZ(i, p) + (i === idx ? (innerWidth <= 900 ? 18 : 30) : 0)}px)`; l.classList.toggle('on', i === idx); l.classList.toggle('seen', i < idx); });
-    stack.style.transform = `rotateX(${58 - p * 4}deg) rotateZ(${-42 + p * 14}deg)`;
-    if (idx !== archActive) {
-      archActive = idx;
-      steps.forEach((s, i) => s.classList.toggle('on', i === idx));
-      labels.forEach((l, i) => { l.classList.toggle('on', i === idx); l.classList.toggle('seen', i < idx); });
-    }
-  };
-  const placeLabels = () => {
-    if (innerWidth <= 900) return;
-    const sr = $('#archScene').getBoundingClientRect();
-    layers.forEach((l, i) => { const r = l.getBoundingClientRect(); labels[i].style.top = (r.top + r.height / 2 - sr.top) + 'px'; });
-  };
-  const pc = $('#archParticles'), pctx = pc.getContext('2d');
-  let parts = [], pw = 0, ph = 0, archVisible = false;
-  const sizeP = () => { const r = pc.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); pw = r.width; ph = r.height; pc.width = pw * dpr; pc.height = ph * dpr; pctx.setTransform(dpr, 0, 0, dpr, 0, 0); parts = Array.from({ length: innerWidth <= 900 ? 28 : 60 }, () => ({ x: Math.random(), y: Math.random(), s: .3 + Math.random() * .9, r: .6 + Math.random() * 1.8 })); };
-  const drawP = () => {
-    if (!archVisible) return;
-    pctx.clearRect(0, 0, pw, ph);
-    const sr = stack.getBoundingClientRect(), cr = pc.getBoundingClientRect();
-    const cx = sr.left + sr.width / 2 - cr.left, top = sr.top - cr.top, bot = sr.bottom - cr.top, spread = sr.width * .32;
-    const cols = ['91,139,255', '47,163,181', '182,227,90'];
-    parts.forEach((q, k) => {
-      q.y -= .0016 * q.s * (1 + archP); if (q.y < 0) { q.y = 1; q.x = Math.random(); }
-      const y = top + (bot - top) * q.y, x = cx + (q.x - .5) * 2 * spread * (0.4 + q.y * .6);
-      pctx.beginPath(); pctx.fillStyle = `rgba(${cols[k % 3]},${Math.sin(q.y * Math.PI) * .8})`; pctx.arc(x, y, q.r, 0, Math.PI * 2); pctx.fill();
-    });
-    const g = pctx.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(91,139,255,0)'); g.addColorStop(.5, 'rgba(91,139,255,.35)'); g.addColorStop(1, 'rgba(91,139,255,0)');
-    pctx.fillStyle = g; pctx.fillRect(cx - .75, top, 1.5, bot - top);
-    requestAnimationFrame(drawP);
-  };
-  if (!reduce) { new IntersectionObserver(([e]) => { const was = archVisible; archVisible = e.isIntersecting; if (archVisible && !was) { sizeP(); drawP(); } }).observe(arch); addEventListener('resize', () => archVisible && sizeP()); }
-
   /* ================= CTA BAND CANVAS ================= */
   const bc = $('#bandCanvas'), bx = bc.getContext('2d'); let bw, bh, bandVisible = false, bt = 0;
   const sizeB = () => { const r = bc.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); bw = r.width; bh = r.height; bc.width = bw * d; bc.height = bh * d; bx.setTransform(d, 0, 0, d, 0, 0); };
@@ -3270,7 +3308,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 
   const mailto = (subject, data) => { const body = Object.entries(data).filter(([k, v]) => v !== '' && v != null).map(([k, v]) => k + ': ' + v).join('\n'); location.href = 'mailto:contact@healtheon.ai?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
   const form = $('#demoForm'), alertBox = $('#formAlert'), submitBtn = $('#submitBtn');
-  const submitLabel = () => $('#tp').value === 'A demo' ? 'Request a demo' : 'Send request';
+  const submitLabel = () => /^(A demo|Scenario)/.test($('#tp').value) ? 'Request a demo' : 'Send request';
   wireLive(form);
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -3284,6 +3322,8 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
       if (CONFIG.FORM_ENDPOINT) { await post(CONFIG.FORM_ENDPOINT, data); $('#reviewNote').hidden = true; }
       else { mailto((data.topic === 'A demo' ? 'Demo request: ' : data.topic + ': ') + data.company, data); $('#reviewNote').hidden = false; }
       const okMsg = $('#okMsg'); okMsg.textContent = `Thanks, ${data.name.trim()}. We'll reply to `; const okB = document.createElement('b'); okB.textContent = data.email.trim(); okMsg.append(okB, data.topic === 'A demo' ? ' to find a time.' : '.');
+      if (!CONFIG.FORM_ENDPOINT) okMsg.textContent = 'Your request is ready in your email app. Press send there, and it will reach us.';
+      $('#okTitle').textContent = CONFIG.FORM_ENDPOINT ? 'Request received' : 'One more step: press send';
       form.classList.add('done'); $('.form-success', form).focus();
     } catch (err) { alertBox.textContent = 'Something went wrong while sending. Please try again, or email contact@healtheon.ai.'; alertBox.classList.add('show'); }
     finally { submitBtn.disabled = false; $('span', submitBtn).textContent = submitLabel(); }
@@ -3293,9 +3333,10 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   const TOPICS = { founding: 'Founding partner program', security: 'A security question' };
   const setTopic = t => {
     if (!t) return;
-    const k = Object.keys(TOPICS).find(k => t.toLowerCase().includes(k)), line = $('#formTopic');
-    $('#tp').value = k ? TOPICS[k] : 'A demo';
-    line.hidden = !k; line.textContent = k ? 'About: ' + TOPICS[k].replace(/^A /, '').replace(/^./, c => c.toUpperCase()) : '';
+    const line = $('#formTopic'), sc = CASES.find(c => t === 'Scenario: ' + c.title), k = Object.keys(TOPICS).find(k => t.toLowerCase().includes(k));
+    const v = sc ? t : k ? TOPICS[k] : 'A demo';
+    $('#tp').value = v; line.hidden = v === 'A demo';
+    line.textContent = sc ? t : 'About: ' + v.replace(/^A /, '').replace(/^./, c => c.toUpperCase());
     $('span', submitBtn).textContent = submitLabel();
   };
   $$('[data-topic]').forEach(a => a.addEventListener('click', () => setTopic(a.dataset.topic)));
@@ -3321,6 +3362,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     try {
       if (CONFIG.CASE_STUDY_ENDPOINT) { await post(CONFIG.CASE_STUDY_ENDPOINT, data); $('#gateNote').hidden = true; }
       else { mailto('Case study request: ' + gateCase.title, data); $('#gateNote').hidden = false; }
+      $('#gateHead').textContent = CONFIG.CASE_STUDY_ENDPOINT ? 'Check your inbox' : 'One more step: press send';
       $('#gateDone').textContent = CONFIG.CASE_STUDY_ENDPOINT ? `We've sent "${gateCase.title}" to ${data.email}.` : `We'll email "${gateCase.title}" to ${data.email} once your request reaches us.`;
       $('[data-step="form"]', gateForm).hidden = true; $('[data-step="done"]', gateForm).hidden = false; gateForm.reset();
     } catch (err) { alert('Something went wrong. Please try again, or email contact@healtheon.ai.'); }
@@ -3330,9 +3372,16 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   /* ================= COOKIES ================= */
   const cookieBar = $('#cookieBar'), cookieModal = $('#cookieModal');
   const readCk = () => { try { return JSON.parse(localStorage.getItem('hx-consent') || 'null'); } catch (e) { return null; } };
-  const saveCk = c => { try { localStorage.setItem('hx-consent', JSON.stringify({ ...c, at: new Date().toISOString() })); } catch (e) {} cookieBar.classList.remove('show'); closeModals(); };
+  const saveCk = c => { try { localStorage.setItem('hx-consent', JSON.stringify({ ...c, at: new Date().toISOString() })); } catch (e) {} cookieBar.classList.remove('show'); closeModals(); startGa(); };
   const syncSw = () => { const c = readCk() || {}; $$('[data-cat]', cookieModal).forEach(i => i.checked = !!c[i.dataset.cat]); };
-  if (!readCk()) setTimeout(() => cookieBar.classList.add('show'), 1200);
+  // Analytics loads only when GA_ID is set and the visitor allows it. With no GA_ID there is nothing to ask consent for.
+  let gaOn = false;
+  const startGa = () => {
+    if (gaOn || !CONFIG.GA_ID || !(readCk() || {}).analytics) return; gaOn = true;
+    const t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.GA_ID; document.head.append(t);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', CONFIG.GA_ID);
+  };
+  if (CONFIG.GA_ID) { $$('[data-cookie-settings]').forEach(e => e.hidden = false); startGa(); if (!readCk()) setTimeout(() => cookieBar.classList.add('show'), 1200); }
   document.addEventListener('click', e => {
     const s = e.target.closest('[data-cookie-settings]'); if (s) { e.preventDefault(); syncSw(); openModal(cookieModal); return; }
     const b = e.target.closest('[data-ck]'); if (!b) return;
@@ -3343,7 +3392,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   });
 
   /* ================= HERO VIDEO ================= */
-  const vid = $('#heroVideo');
+  const vid = $('#heroVideo') || document.createElement('video');
   const noAuto = reduce || !!(navigator.connection && navigator.connection.saveData);
   let vidPaused = noAuto;
   if (noAuto) { vid.removeAttribute('autoplay'); vid.pause(); }
@@ -3386,7 +3435,7 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
   });
 
   /* ================= SCROLL LOOP ================= */
-  const heroMedia = $('.hero-media video');
+  const heroMedia = $('.hero-media video') || document.createElement('i');
   let ticking = false;
   const onScroll = () => {
     ticking = false; onScrollNav();
@@ -3394,8 +3443,6 @@ window.__AV={"eva": {"po": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     if (current === 'home') {
       if (!reduce && scrollY < vh * 1.2) heroMedia.style.transform = `scale(1.06) translateY(${scrollY * .18}px)`;
       if (words.length) { const r = words[0].parentElement.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35))); const n = Math.round(p * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n || reduce)); }
-      const ar = arch.getBoundingClientRect(), range = arch.offsetHeight - vh;
-      setArch(Math.min(1, Math.max(0, -ar.top / range))); placeLabels();
     }
     if (!reduce) $$('.page.is-active .about-img.par img').forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) img.style.transform = `translateY(${(r.top + r.height / 2 - vh / 2) * -.08}px)`; });
   };
