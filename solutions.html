@@ -87,6 +87,13 @@ h1,h2,h3,h4,.h4{font-weight:600;letter-spacing:-.025em;line-height:1.04}
 .btn-ghost:hover{background:rgba(127,127,127,.12)}
 .btn-light{background:#fff;color:var(--ink)}
 .btn-light:hover{background:var(--paper)}
+.btn-swap{display:inline-grid;justify-items:center}
+.btn-swap span{grid-area:1/1;display:inline-flex;align-items:center;gap:10px;transition:opacity .2s,transform .3s var(--ease)}
+.btn-swap .sw-b{opacity:0;transform:translateY(10px)}
+.btn-swap:focus-visible .sw-a{opacity:0;transform:translateY(-10px)}
+.btn-swap:focus-visible .sw-b{opacity:1;transform:none}
+@media (hover:hover){.btn-swap:hover .sw-a{opacity:0;transform:translateY(-10px)}.btn-swap:hover .sw-b{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.btn-swap span{transition:none;transform:none!important}}
 .btn-sm{--h:40px;padding:0 18px;font-size:14px}
 
 /* NAV */
@@ -904,12 +911,12 @@ a.card:hover,.card.hov:hover{transform:translateY(-6px);box-shadow:0 30px 60px -
 .legal a{color:var(--blue);font-weight:600}
 
 /* Cookie banner */
-.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:140;max-width:560px;background:var(--bg-2);color:var(--fg);border:1px solid var(--rule);border-radius:20px;padding:22px;box-shadow:0 30px 60px -20px rgba(10,26,43,.45);display:none}
-.cookie.show{display:block;animation:solIn .6s var(--ease)}
-.cookie h2{font-size:19px;margin-bottom:8px}
-.cookie p{font-size:14px;color:var(--fg-2)}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:140;background:var(--bg-2);color:var(--fg);border:1px solid var(--rule);border-radius:16px;padding:12px 16px 12px 20px;box-shadow:0 30px 60px -20px rgba(10,26,43,.45);display:none}
+.cookie.show{display:flex;align-items:center;gap:10px 24px;animation:solIn .6s var(--ease)}
+.cookie h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cookie p{flex:1;font-size:14px;line-height:1.45;color:var(--fg-2)}
 .cookie p a{color:var(--blue);font-weight:600}
-.cookie .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cookie .row{display:flex;gap:8px;flex:none}
 .ck-opt{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--rule)}
 .ck-opt h3{font-size:16px;margin-bottom:4px}
 .ck-opt p{font-size:14px;color:var(--fg-2)}
@@ -998,7 +1005,10 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
   .appeal .why{grid-template-columns:1fr}
   .hub{aspect-ratio:.85}
   .hub .nd{font-size:12.5px;padding:8px 10px}
-  .cookie{left:8px;right:8px;bottom:8px}
+  .cookie{left:8px;right:8px;bottom:8px;padding:12px}
+  .cookie.show{flex-direction:column;align-items:stretch}
+  .cookie p{flex:none;font-size:13px}
+  .cookie .btn{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:13px}
 }
 @media (prefers-reduced-motion: reduce){
   .cube,.orbit,.orbit .av{animation:none}
@@ -1305,8 +1315,8 @@ footer a[href^="http"]:not(.btn):hover{color:#9DBBF4 !important}
 <!-- Cookie banner -->
 <div class="cookie" id="cookieBar" role="region" aria-label="Cookie consent">
   <h2>We value your privacy</h2>
-  <p>We use strictly necessary cookies and local storage to run this site and remember your choices, such as display preferences. With your permission we would also use analytics and marketing cookies. You can change your choice at any time from Cookie settings in the footer. <a href="/Healtheon_Website/cookies">Cookie policy</a></p>
-  <div class="row"><button class="btn btn-ghost btn-sm" data-cookie-settings>Cookie settings</button><button class="btn btn-ghost btn-sm" data-ck="reject">Reject non-essential</button><button class="btn btn-primary btn-sm" data-ck="accept">Accept all</button></div>
+  <p>We use necessary storage to run this site. Analytics and marketing cookies only run if you allow them. <a href="/Healtheon_Website/cookies">Cookie policy</a></p>
+  <div class="row"><button class="btn btn-ghost btn-sm" data-cookie-settings>Settings</button><button class="btn btn-ghost btn-sm" data-ck="reject">Reject non-essential</button><button class="btn btn-primary btn-sm" data-ck="accept">Accept all</button></div>
 </div>
 <div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
   <div class="modal-box">
